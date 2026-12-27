@@ -63,11 +63,14 @@
           <button class="tab-btn active" role="tab" aria-selected="true" data-tab="drugsTab" type="button">
             適合討論的藥物
           </button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="aiChatTab" type="button">
+            問問 AI 小幫手
+          </button>
           <button class="tab-btn" role="tab" aria-selected="false" data-tab="faqTab" type="button">
-            常見問題 Q&amp;A
+            常見問題
           </button>
           <button class="tab-btn" role="tab" aria-selected="false" data-tab="summaryTab" type="button">
-            帶進診間摘要
+            診間摘要
           </button>
         </div>
 
@@ -85,7 +88,47 @@
           </div>
         </div>
 
-        <!-- 分頁 2：常見問題 Q&A -->
+        <!-- 分頁 2：問問 AI 小幫手（三色安全護欄） -->
+        <div id="aiChatTab" class="tab-panel" role="tabpanel" hidden>
+          <div class="section-intro">
+            <h2>還有其他疑問嗎？問問 AI 衛教小幫手</h2>
+            <p>我可以依您選的條件用白話說明；若涉及個別抽血數值、開藥或調整劑量，會自動幫您<strong>記進「診間摘要」</strong>交給醫師安全評估。</p>
+          </div>
+
+          <div class="ai-legend">
+            <span class="legend-pill green">🟢 一般衛教直接回答</span>
+            <span class="legend-pill amber">🟡 專業評估自動記給醫師</span>
+            <span class="legend-pill red">🔴 警訊提醒立即就醫</span>
+          </div>
+
+          <div class="card ai-chat-card">
+            <div id="aiChatLog" class="chat-log ai-chat-log" aria-live="polite"></div>
+
+            <div class="ai-quick-prompts" aria-label="快捷提問">
+              <button type="button" class="quick-chip" data-q="打針會不會很痛？">打針會不會很痛？</button>
+              <button type="button" class="quick-chip" data-q="噁心想吐怎麼辦？">噁心想吐怎麼辦？</button>
+              <button type="button" class="quick-chip" data-q="猛健樂跟週纖達差在哪？">猛健樂跟週纖達差在哪？</button>
+              <button type="button" class="quick-chip" data-q="排糖藥 SGLT2i 多少錢？">排糖藥 SGLT2i 費用？</button>
+              <button type="button" class="quick-chip" data-q="停藥後會不會復胖？">停藥會復胖嗎？</button>
+              <button type="button" class="quick-chip" data-q="我目前的抽血指數和腎功能適合哪一種？">我的抽血數值適合嗎？</button>
+            </div>
+
+            <form id="aiChatForm" class="ai-input-row">
+              <input
+                id="aiChatInput"
+                type="text"
+                class="ai-text-input"
+                placeholder="輸入您想了解的問題（例如：我要做胃鏡怎麼辦？）"
+                autocomplete="off"
+                maxlength="200"
+              />
+              <button type="submit" class="btn-primary ai-send-btn">送出</button>
+            </form>
+            <p class="ai-note">※ 本助理僅依據診前衛教知識庫回覆，不診斷、不開處方；您的提問只留在這支手機裡。</p>
+          </div>
+        </div>
+
+        <!-- 分頁 3：常見問題 Q&A -->
         <div id="faqTab" class="tab-panel" role="tabpanel" hidden>
           <div class="section-intro">
             <h2>常見問題白話解答</h2>

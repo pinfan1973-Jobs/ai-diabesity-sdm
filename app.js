@@ -439,6 +439,8 @@ const state = {
   pickedDrugIds: new Set(),
   activeFaqCategory: "全部",
   openFaqId: null,
+  extraQuestions: [],
+  aiInitialized: false,
   loadedSource: "local_fallback"
 };
 
@@ -462,7 +464,10 @@ const el = {
   printSummaryBtn: document.getElementById("printSummaryBtn"),
   copyToast: document.getElementById("copyToast"),
   goSummaryBtn: document.getElementById("goSummaryBtn"),
-  dataStatusHint: document.getElementById("dataStatusHint")
+  dataStatusHint: document.getElementById("dataStatusHint"),
+  aiChatLog: document.getElementById("aiChatLog"),
+  aiChatForm: document.getElementById("aiChatForm"),
+  aiChatInput: document.getElementById("aiChatInput")
 };
 
 async function loadExternalData() {
@@ -521,6 +526,9 @@ function startFlow() {
   state.currentStepIndex = 0;
   state.answers = {};
   state.pickedDrugIds.clear();
+  state.extraQuestions = [];
+  state.aiInitialized = false;
+  if (el.aiChatLog) el.aiChatLog.innerHTML = "";
   el.welcomeSection.hidden = true;
   el.resultSection.hidden = true;
   el.chatSection.hidden = false;
@@ -835,10 +843,211 @@ function finishFlow() {
   el.resultSection.hidden = false;
   updateProgress();
   renderDrugResults();
+  initAiChat();
   renderFaq();
   renderSummary();
   switchTab("drugsTab");
   window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+// ============================================================
+// 三色護欄 · AI 衛教對話小幫手（純前端受控知識庫）
+// 未來若需升級接 Gemini API，只需替換 respondToPatientQuestion()
+// ============================================================
+function initAiChat() {
+  if (!el.aiChatLog || state.aiInitialized) return;
+  state.aiInitialized = true;
+  const activePersona = state.personas.find((p) => p.id === state.answers.persona);
+  const intro = activePersona
+    ? `您好！我已經記下您的預算偏好與「${activePersona.label}」作息。看完藥物選項後如果還有小疑問，可以直接點下方按鈕或打字問我喔！`
+    : "您好！看完藥物選項後，如果心裡還有額外的小疑問，可以直接點下方按鈕或打字問我喔！";
+  appendAiBubble("green", "🟢 衛教小幫手", intro, "我會區分「一般衛教」與「需由醫師判斷的專業問題」，重要問題會自動幫您記進診間摘要。");
+}
+
+function appendAiBubble(senderOrTier, tagText, bodyText, sourceText) {
+  if (!el.aiChatLog) return;
+  const row = document.createElement("div");
+  if (senderOrTier === "user") {
+    row.className = "bubble-row user";
+    const bubble = document.createElement("div");
+    bubble.className = "bubble user";
+    bubble.textContent = bodyText;
+    row.appendChild(bubble);
+  } else {
+    row.className = "bubble-row bot";
+    const avatar = document.createElement("div");
+    avatar.className = "avatar";
+    avatar.textContent = senderOrTier === "red" ? "⚠️" : senderOrTier === "amber" ? "🩺" : "💬";
+    row.appendChild(avatar);
+
+    const bubble = document.createElement("div");
+    bubble.className = `bubble tier-${senderOrTier}`;
+    let html = "";
+    if (tagText) html += `<div class="tier-tag">${escapeHtml(tagText)}</div>`;
+    html += `<div>${escapeHtml(bodyText).replaceAll("\n", "<br>")}</div>`;
+    if (sourceText) html += `<div class="bubble-source">${escapeHtml(sourceText)}</div>`;
+    bubble.innerHTML = html;
+    row.appendChild(bubble);
+  }
+  el.aiChatLog.appendChild(row);
+  el.aiChatLog.scrollTop = el.aiChatLog.scrollHeight;
+}
+
+function addExtraQuestionForDoctor(question) {
+  const cleaned = question.trim();
+  if (!cleaned) return false;
+  if (!state.extraQuestions.includes(cleaned)) {
+    state.extraQuestions.push(cleaned);
+    renderSummary();
+    return true;
+  }
+  return false;
+}
+
+function respondToPatientQuestion(rawText) {
+  const q = rawText.trim();
+  if (!q) return;
+  const lower = q.toLowerCase();
+
+  // 🔴 第一層：紅旗警訊（立即提醒就醫）
+  const redKeywords = [
+    "劇烈腹痛", "上腹痛", "痛到背", "一直吐", "吐不停", "無法進食", "黃疸",
+    "眼白發黃", "皮膚發黃", "視力模糊", "看不到", "突然模糊", "視野缺損", "naion",
+    "胸痛", "很喘", "喘不過氣", "昏迷", "意識不清", "暈倒"
+  ];
+  if (redKeywords.some((k) => lower.includes(k))) {
+    addExtraQuestionForDoctor(q);
+    return {
+      tier: "red",
+      tag: "🔴 安全警訊 · 請優先尋求醫療協助",
+      text: "您提到的症狀屬於需要醫療人員馬上評估的警訊，請不要自行加量或調整藥物。\n\n如果現在正有這些不舒服，請立即通知現場護理人員或前往急診就醫（突發視力變化請立即看眼科急診）。",
+      source: "已先幫您記進「診間摘要」，提醒務必第一時間告訴醫師。"
+    };
+  }
+
+  // 🟡 第二層：需醫師依個人病史／抽血數值判斷的問題（不亂猜，自動加入診間摘要）
+  const amberKeywords = [
+    "抽血", "hba1c", "糖化", "egfr", "腎功能", "肌酸酐", "蛋白尿", "指數", "報告",
+    "交互作用", "一起吃", "併用", "換藥", "停幾天", "調劑量", "加劑量", "減量",
+    "懷孕", "備孕", "哺乳", "甲狀腺", "men2", "men 2", "胰臟炎", "胃輕癱",
+    "開刀", "手術", "麻醉", "胃鏡", "大腸鏡", "我適不適合", "我可以用", "開給我", "處方"
+  ];
+  if (amberKeywords.some((k) => lower.includes(k))) {
+    const added = addExtraQuestionForDoctor(q);
+    let extraTip = "";
+    if (lower.includes("胃鏡") || lower.includes("大腸鏡") || lower.includes("開刀") || lower.includes("手術") || lower.includes("麻醉")) {
+      extraTip = "\n\n一般衛教小提醒：因腸泌素會讓胃排空變慢，麻醉或無痛內視鏡前一定要主動告知醫療團隊，並依醫師指引提前停藥（如術前一週）。";
+    } else if (lower.includes("懷孕") || lower.includes("備孕") || lower.includes("哺乳")) {
+      extraTip = "\n\n一般衛教小提醒：懷孕、備孕或哺乳期間禁用腸泌素（備孕通常需提前停藥），請務必讓醫師為您安排最安全的控糖方式。";
+    }
+    return {
+      tier: "amber",
+      tag: "🟡 交給醫師個別評估最安全",
+      text: `這個問題需要醫師綜合您的抽血數值、病史與目前用藥才能安全判斷，我不能替您直接做醫療決定喔。${extraTip}\n\n${added ? "✓ 我已經自動幫您把這個問題加入「診間摘要」了，待會直接拿給醫師看就行！" : "✓ 這個問題已經在您的「診間摘要」待問清單裡囉！"}`,
+      source: "拿捏原則：不亂猜、不開處方，幫您把問題記牢帶進診間。"
+    };
+  }
+
+  // 🟢 第三層：知識庫內的一般衛教直接白話回答
+  if (lower.includes("痛") && (lower.includes("針") || lower.includes("打"))) {
+    return {
+      tier: "green",
+      tag: "🟢 一般衛教回答",
+      text: "目前每週施打的腸泌素筆針（猛健樂、週纖達）針頭都非常細短，多數病人反映比量血糖扎手指還不痛，而且一週只需固定一天打一次。進診間時也可以請衛教師先示範給您看喔！",
+      source: "依據 AI Diabesity SDM 衛教知識庫 · 僅供診前參考"
+    };
+  }
+  if (lower.includes("噁心") || lower.includes("想吐") || lower.includes("反胃") || lower.includes("脹氣") || lower.includes("便秘") || lower.includes("腹瀉") || lower.includes("腸胃") || lower.includes("副作用")) {
+    return {
+      tier: "green",
+      tag: "🟢 一般衛教回答",
+      text: "初期確實可能出現輕至中度噁心、脹氣、反胃、便秘或腹瀉，這是胃排空變慢的常見適應現象，通常幾週後會緩解。\n\n小撇步：醫師會從低劑量慢慢調，搭配「少量多餐、少油膩與汽水、多喝水」會舒服很多喔！",
+      source: "依據 AI Diabesity SDM 衛教知識庫 · 僅供診前參考"
+    };
+  }
+  if (lower.includes("猛健樂") && (lower.includes("週纖達") || lower.includes("周纤达"))) {
+    return {
+      tier: "green",
+      tag: "🟢 一般衛教回答",
+      text: "兩者都是每週打一次的筆針：\n• 猛健樂（雙重腸泌素）：第二型糖尿病平均減重約 11.5%～15.7%，消除內臟脂肪與強效降糖表現最強（含看診半劑量約 NT$ 4,000～9,000／月）。\n• 週纖達（單一 GLP-1）：平均減重約 9.6%～10.6%，擁有最完整的心血管保護（降低 20% 重大事件）與改善脂肪肝炎（MASH）實證（含看診半劑量約 NT$ 3,000～5,000／月）。",
+      source: "依據 AI Diabesity SDM 衛教知識庫 · 僅供診前參考"
+    };
+  }
+  if (lower.includes("sglt2") || lower.includes("排糖")) {
+    return {
+      tier: "green",
+      tag: "🟢 一般衛教回答",
+      text: "排糖藥（SGLT2i）是每日口服一次，能兼顧保護心臟（心衰竭）與腎臟（蛋白尿），平均溫和減重約 3%～5%。\n\n費用方面：符合條件可享健保給付；就算需自費，費用也比腸泌素針劑和瑞倍適少很多。日常記得多喝水、維持清潔，預防泌尿生殖道感染。",
+      source: "依據 AI Diabesity SDM 衛教知識庫 · 僅供診前參考"
+    };
+  }
+  if (lower.includes("瑞倍適") || lower.includes("空腹") || (lower.includes("口服") && lower.includes("怎麼吃"))) {
+    return {
+      tier: "green",
+      tag: "🟢 一般衛教回答",
+      text: "瑞倍適（口服 GLP-1）免打針，但吸收條件很嚴格：每天早晨起床「完全空腹」，配不到半杯白開水（小於 120cc）整顆吞下，吞完後要乾等滿 30 分鐘才能吃早餐、喝咖啡／茶或吃其他慢性病藥喔！",
+      source: "依據 AI Diabesity SDM 衛教知識庫 · 僅供診前參考"
+    };
+  }
+  if (lower.includes("復胖") || lower.includes("停藥") || lower.includes("一輩子")) {
+    return {
+      tier: "green",
+      tag: "🟢 一般衛教回答",
+      text: "減重藥主要是幫我們借來一段約「一年的食慾寧靜期」。如果沒改變原本的飲食習慣，停藥後體重確實可能回升。不復胖的關鍵是趁這一年把「水 → 肉／蛋 → 菜 → 飯」、吃七分飽與肌力訓練練成習慣。",
+      source: "依據 AI Diabesity SDM 衛教知識庫 · 僅供診前參考"
+    };
+  }
+  if (lower.includes("肌少") || lower.includes("肌肉") || lower.includes("蛋白")) {
+    return {
+      tier: "green",
+      tag: "🟢 一般衛教回答",
+      text: "預防肌少症的關鍵是不要掉太快（建議每週穩步下降體重的 0.5%～1.0%），同時每天補充足量優質蛋白質（約每公斤體重 1.2～1.5 克）並搭配適度肌力／阻力運動，就能留住珍貴肌肉！",
+      source: "依據 AI Diabesity SDM 衛教知識庫 · 僅供診前參考"
+    };
+  }
+  if (lower.includes("錢") || lower.includes("費用") || lower.includes("價格") || lower.includes("貴") || lower.includes("健保") || lower.includes("預算")) {
+    return {
+      tier: "green",
+      tag: "🟢 一般衛教回答",
+      text: "目前健保不給付單純減重用途。如果預算考量較精省，排糖藥（SGLT2i）符合條件可健保給付（即使自費也比針劑與瑞倍適少很多）。\n\n若評估自費腸泌素，採穩妥半劑量含看診費每月總支出大約落在：週纖達 NT$ 3,000～5,000、瑞倍適 NT$ 3,500～6,000、猛健樂 NT$ 4,000～9,000。",
+      source: "依據 AI Diabesity SDM 衛教知識庫（實際費用請依院內公告為準）"
+    };
+  }
+  if (lower.includes("脂肪肝") || lower.includes("心臟") || lower.includes("腎") || lower.includes("保護")) {
+    return {
+      tier: "green",
+      tag: "🟢 一般衛教回答",
+      text: "這幾種藥物都有不同的器官保護亮點：\n• 週纖達：降低 20% 重大心血管事件，脂肪肝炎（MASH）實證最充足。\n• 猛健樂：消除深層內臟脂肪、縮腰圍與降三酸甘油酯最強。\n• 排糖藥（SGLT2i）：具明確心衰竭與慢性腎病／蛋白尿保護效益。",
+      source: "依據 AI Diabesity SDM 衛教知識庫 · 僅供診前參考"
+    };
+  }
+  if (lower.includes("低血糖") || lower.includes("開車") || lower.includes("輪班")) {
+    return {
+      tier: "green",
+      tag: "🟢 一般衛教回答",
+      text: "單獨使用腸泌素（猛健樂、週纖達、瑞倍適）或排糖藥（SGLT2i）時，低血糖風險都很低，對開車或輪班族群相對安心。但若您原本就在用胰島素或 SU 類降血糖藥，就一定要讓醫師預先協助調降劑量喔！",
+      source: "依據 AI Diabesity SDM 衛教知識庫 · 僅供診前參考"
+    };
+  }
+
+  // 未命中的自由提問 → 安全地轉成 🟡 交給醫師評估並自動加入摘要
+  const added = addExtraQuestionForDoctor(q);
+  return {
+    tier: "amber",
+    tag: "🟡 這個問題我想幫您留給醫師",
+    text: `這題超出我目前內建的衛教資料範圍，為了安全起見我不會亂猜答案喔。\n\n${added ? "✓ 我已經幫您把這個問題加入「診間摘要」了，待會進診間直接請教醫師最安心！" : "✓ 這個問題已經在您的「診間摘要」待問清單裡囉！"}`,
+    source: "您也可以試試上方快捷提問，或到「常見問題」分頁逛逛。"
+  };
+}
+
+function handleAiSubmit(text) {
+  const q = text.trim();
+  if (!q) return;
+  appendAiBubble("user", "", q, "");
+  const reply = respondToPatientQuestion(q);
+  setTimeout(() => {
+    appendAiBubble(reply.tier, reply.tag, reply.text, reply.source);
+  }, 240);
 }
 
 function renderDrugResults() {
@@ -977,7 +1186,8 @@ function buildSummaryData() {
   const questions = [
     `依照我目前的糖化血色素（HbA1c）、腎功能與脂肪肝狀況，適合先考慮「${suggestedDrugs.join("」或「")}」嗎？`,
     `在我目前能輕鬆負擔的預算「${costLabel}」內，這個選項每月實際總支出大約是多少？`,
-    "我原本正在吃的糖尿病藥物（如胰島素或 SU 類）需要配合調整嗎？未來如果要做無痛胃鏡或慢慢停藥該怎麼規劃？"
+    "我原本正在吃的糖尿病藥物（如胰島素或 SU 類）需要配合調整嗎？未來如果要做無痛胃鏡或慢慢停藥該怎麼規劃？",
+    ...state.extraQuestions
   ];
   return { condLabels, commitmentLabel, activePersona, goalLabel, routeLabel, costLabel, worryLabel, pickedDrugs, suggestedDrugs, questions };
 }
@@ -1030,8 +1240,22 @@ function renderSummary() {
   `;
 
   el.suggestedQuestions.innerHTML = data.questions
-    .map((q) => `<li>${escapeHtml(q)}</li>`)
+    .map((q) => {
+      const isExtra = state.extraQuestions.includes(q);
+      if (isExtra) {
+        return `<li><strong>[我的提問]</strong> ${escapeHtml(q)} <button type="button" class="btn-remove-q no-print" data-extra-q="${escapeHtml(q)}">移除</button></li>`;
+      }
+      return `<li>${escapeHtml(q)}</li>`;
+    })
     .join("");
+
+  el.suggestedQuestions.querySelectorAll(".btn-remove-q").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = btn.dataset.extraQ;
+      state.extraQuestions = state.extraQuestions.filter((item) => item !== target);
+      renderSummary();
+    });
+  });
 }
 
 function getSummaryPlainText() {
@@ -1113,6 +1337,22 @@ el.copySummaryBtn.addEventListener("click", async () => {
 });
 
 el.printSummaryBtn.addEventListener("click", () => window.print());
+
+// AI 衛教小幫手事件
+if (el.aiChatForm && el.aiChatInput) {
+  el.aiChatForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const val = el.aiChatInput.value;
+    if (!val.trim()) return;
+    el.aiChatInput.value = "";
+    handleAiSubmit(val);
+  });
+}
+document.querySelectorAll(".quick-chip").forEach((chip) => {
+  chip.addEventListener("click", () => {
+    handleAiSubmit(chip.dataset.q || chip.textContent);
+  });
+});
 
 loadExternalData();
 updateProgress();
