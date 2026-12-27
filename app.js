@@ -64,7 +64,7 @@ const DEFAULT_DATA = {
       glycemicScore: 4,
       weightLossEffect: "T2D 平均 4.0%～5.7%（約 3.6～5.1 公斤）",
       weightLossScore: 3,
-      cardioRenal": "具備基礎心血管安全性",
+      cardioRenal: "具備基礎心血管安全性",
       costLevel: "mixed",
       costLabel: "自費純藥費約 NT$ 2,500～5,500／月（中低劑量含看診約 3,500～6,000／月）",
       hypoRisk: "低（單獨使用時）",
