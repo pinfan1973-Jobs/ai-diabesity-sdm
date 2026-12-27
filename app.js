@@ -1,6 +1,6 @@
 // Google Sheet 匿名統計 Web App 網址（依照 GOOGLE_SHEET_SETUP.md 部署後填入）
 // 留空時，網頁所有功能仍正常運作，僅不會送出匿名統計
-const SHEET_WEBHOOK_URL = "";
+const SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbxqHFspxSP3JOVZ3EkWcN2CUgwUK45berapnisXzKmh67aSra9eyBMffE-GebrwoNu4xA/exec";
 
 // 預設資料（離線/直接雙擊 index.html 開啟時的同步 fallback）
 // 已同步自 Gemini NotebookLM「AI Diabesity SDM」（2026-12-27）
