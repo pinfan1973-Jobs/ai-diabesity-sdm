@@ -652,6 +652,9 @@ function renderCurrentStep() {
       el.chatInputArea.appendChild(nav);
     }
   }
+  setTimeout(() => {
+    el.chatInputArea.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }, 80);
 }
 
 function goBack() {
@@ -942,7 +945,7 @@ function buildSummaryData() {
 
   const questions = [
     `依照我目前的糖化血色素（HbA1c）、腎功能與脂肪肝狀況，適合先考慮「${suggestedDrugs.join("」或「")}」嗎？`,
-    `在我目前能輕鬆負擔的預算（${costLabel}）內，這個選項每月實際總支出大約是多少？`,
+    `在我目前能輕鬆負擔的預算「${costLabel}」內，這個選項每月實際總支出大約是多少？`,
     "我原本正在吃的糖尿病藥物（如胰島素或 SU 類）需要配合調整嗎？未來如果要做無痛胃鏡或慢慢停藥該怎麼規劃？"
   ];
   return { condLabels, commitmentLabel, goalLabel, routeLabel, costLabel, worryLabel, pickedDrugs, suggestedDrugs, questions };
