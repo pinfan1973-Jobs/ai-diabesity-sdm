@@ -193,11 +193,64 @@ const DEFAULT_DATA = {
   ],
   steps: [
     {
+      id: "cost",
+      type: "single",
+      title: "第一步：您的荷包舒適圈（完全無壓力）",
+      prompt: "減重與代謝健康是一場為期半年到一年的生活重塑旅程。每個人適合的節奏、生活型態與預算都不同，這裡沒有標準答案！\n\n健康投資有很多種方式，請問您目前最能輕鬆負擔、不會造成生活壓力的每月預算是？",
+      helper: "這個資料只留在您的手機裡，先幫您篩選合適的方向，進診間完全不用覺得不好意思。",
+      options: [
+        {
+          value: "nhi_first",
+          label: "0 元（以健保給付藥物為優先）",
+          desc: "希望不增加每月額外支出，穩穩配合健保藥物與飲食調整",
+          empathyReply: "完全沒問題！健保目前也有很好的排糖藥物與飲食指引，待會醫師會為您針對健保給付的最佳方案做規劃，一步一步來也很棒！"
+        },
+        {
+          value: "mixed_ok",
+          label: "每月約 NT$ 3,000～6,000 元",
+          desc: "穩健型自費／半劑量維持（含看診，例如週纖達半劑量或瑞倍適中低劑量）",
+          empathyReply: "謝謝您的坦誠分享！這個區間非常務實，我們可以幫您整理性價比高、身體也容易適應的穩健型選項，讓長期治療更輕鬆。"
+        },
+        {
+          value: "self_pay_ok",
+          label: "每月約 NT$ 4,000～9,000 元以上",
+          desc: "希望評估更高階減重效果與便利性（例如猛健樂等進階每週針劑）",
+          empathyReply: "了解您的想法！把健康投資放在優先，待會會特別幫您整理減重幅度與便利性最高的進階選項，讓您跟醫師仔細評估是否合適。"
+        }
+      ]
+    },
+    {
+      id: "commitment",
+      type: "single",
+      title: "第二步：預計給自己的時間軸",
+      prompt: "減重藥不是「打一個月就停的魔法」，而是幫我們借來一段把食慾靜下來的時間。您預計給自己多久來重塑飲食習慣呢？",
+      options: [
+        {
+          value: "one_year",
+          label: "給自己一年時間，建立不復胖的生活模式",
+          desc: "希望趁這一年把胃口縮小、養成「水→肉蛋→菜→飯」與運動習慣",
+          empathyReply: "非常棒的心態！把一年當作「習慣定型期」，未來停藥時身體才不容易反彈，您已經掌握成功最關鍵的祕訣了。"
+        },
+        {
+          value: "half_year",
+          label: "先試試 3～6 個月，看適應狀況再決定",
+          desc: "先從溫和適應開始，再與醫師一起評估下一步",
+          empathyReply: "一步步來很安心！前 3～6 個月正好可以讓身體適應、觀察血糖與體重的變化，隨時都能跟醫師彈性調整。"
+        },
+        {
+          value: "steady_pace",
+          label: "先求穩定控糖，不急著給自己設定期限",
+          desc: "保持輕鬆心情，配合每次回診逐步調整就好",
+          empathyReply: "完全可以！把節奏放慢、沒有心理壓力，反而更容易走得長久。"
+        }
+      ]
+    },
+    {
       id: "conditions",
       type: "multi",
-      title: "第一步：您的健康狀況",
-      prompt: "您好！進診間前，我可以用 2 分鐘幫您整理適合討論的控糖減重方向。請問您目前是否有以下狀況？（可複選，沒有可直接按「下一步」）",
-      helper: "這個資料只留在您的手機裡，不會傳送到網路。",
+      title: "第三步：您的健康狀況",
+      prompt: "為了幫您優先找出真正有保護價值的選項，請問您目前是否有以下狀況？（可複選，沒有可直接按「下一步」）",
+      empathyReply: "收到！我已經幫您記下這些重點，待會會優先把保護力與安全性都考慮進去。",
       options: [
         { value: "cvd", label: "曾有心血管疾病／高風險", desc: "例如心肌梗塞、中風、裝支架或醫師曾提醒" },
         { value: "mash", label: "脂肪肝／肝指數偏高", desc: "超音波有脂肪肝或醫師提過脂肪肝炎（MASH）" },
@@ -213,46 +266,85 @@ const DEFAULT_DATA = {
     {
       id: "goal",
       type: "single",
-      title: "第二步：這次最希望達成的目標",
+      title: "第四步：這次最希望達成的目標",
       prompt: "如果要在控制血糖與體重之間排先後順序，您目前最希望達成什麼？",
       options: [
-        { value: "strong_weight_loss", label: "希望有明顯的減重效果", desc: "除了控糖，也想盡可能減輕體重與消除內臟脂肪" },
-        { value: "organ_protection", label: "優先保護心臟、腎臟與肝臟", desc: "希望能降低未來心腎併發症與脂肪肝惡化風險" },
-        { value: "gentle_safe", label: "穩穩控糖、少副作用最重要", desc: "減重慢慢來沒關係，先求舒服好配合" }
+        {
+          value: "strong_weight_loss",
+          label: "希望有明顯的減重效果",
+          desc: "除了控糖，也想盡可能減輕體重與消除內臟脂肪",
+          empathyReply: "好目標！其實只要減去初始體重的 5%～10%，血糖與脂肪肝就能看到很明顯的改善。"
+        },
+        {
+          value: "organ_protection",
+          label: "優先保護心臟、腎臟與肝臟",
+          desc: "希望能降低未來心腎併發症與脂肪肝惡化風險",
+          empathyReply: "這正是現代糖尿病治療最重要的觀念——不只是看血糖數字，更是守護未來好日子！"
+        },
+        {
+          "value": "gentle_safe",
+          "label": "穩穩控糖、少副作用最重要",
+          "desc": "減重慢慢來沒關係，先求舒服好配合",
+          "empathyReply": "沒錯，舒服能長期持續的治療，才是最好的治療。"
+        }
       ]
     },
     {
       id: "route",
       type: "single",
-      title: "第三步：用藥方式與生活作息",
+      title: "第五步：用藥方式與生活作息",
       prompt: "您對於「打針」或「吃藥」的接受程度如何？",
       options: [
-        { value: "oral_only", label: "只想考慮口服藥", desc: "目前不想打針（若選口服腸泌素需早上空腹等 30 分鐘）" },
-        { value: "weekly_ok", label: "可以接受每週打一次針", desc: "一週一次最方便，也適合輪班或早上趕時間的人" },
-        { value: "any", label: "口服或打針都可以", desc: "只要適合我，我都願意跟醫師討論" }
-      ]
-    },
-    {
-      id: "cost",
-      type: "single",
-      title: "第四步：費用與健保考量",
-      prompt: "在長期用藥的費用上，您比較傾向哪一種方式？",
-      options: [
-        { value: "nhi_first", label: "優先考慮健保給付（0 元自費減重）", desc: "希望先用健保核准藥物搭配生活調整" },
-        { value: "mixed_ok", label: "可接受部分自費討論（約 NT$ 3,000～5,000／月）", desc: "例如採穩妥半劑量維持策略" },
-        { value: "self_pay_ok", label: "若效果明顯，可評估更高階自費", desc: "把大幅減重與代謝改善放在最優先" }
+        {
+          value: "oral_only",
+          label: "只想考慮口服藥",
+          desc: "目前不想打針（若選口服腸泌素需早上空腹等 30 分鐘）",
+          empathyReply: "完全尊重您的選擇！我們會優先幫您挑出口服選項，並提醒服藥小細節。"
+        },
+        {
+          value: "weekly_ok",
+          label: "可以接受每週打一次針",
+          desc: "一週一次最方便，也適合輪班或早上趕時間的人",
+          empathyReply: "現在的筆針針頭很細短，很多病人都說比量血糖扎手指還不痛，一週只要記一次也很省心。"
+        },
+        {
+          value: "any",
+          label: "口服或打針都可以",
+          desc: "只要適合我，我都願意跟醫師討論",
+          empathyReply: "太好了，這樣您能選擇的彈性最大，可以挑最適合自己生活作息的方案！"
+        }
       ]
     },
     {
       id: "side_effect_worry",
       type: "single",
-      title: "第五步：最在意的副作用",
-      prompt: "您最擔心或最不想遇到的副作用是哪一種？",
+      title: "最後一步：最在意的副作用",
+      prompt: "您最擔心或最不想遇到的副作用是哪一種？我們會把注意事項一起整理出來給醫師參考。",
       options: [
-        { value: "gi", label: "噁心、脹氣、腹瀉等腸胃不適", desc: "擔心影響食慾與日常生活" },
-        { value: "uti", label: "泌尿道／生殖器感染或頻尿", desc: "曾發生過感染或平時較怕跑廁所" },
-        { value: "hypo", label: "低血糖（冒冷汗、心悸、手抖）", desc: "特別擔心安全風險" },
-        { value: "none", label: "目前沒有特別擔心", desc: "想先了解各類藥物的整體利弊" }
+        {
+          value: "gi",
+          label: "噁心、脹氣、腹瀉等腸胃不適",
+          desc: "擔心影響食慾與日常生活",
+          empathyReply: "很實用的考量！我馬上幫您把藥物排序與防噁心小技巧整理好，帶進診間就很清楚。"
+        },
+        {
+          value: "uti",
+          label: "泌尿道／生殖器感染或頻尿",
+          desc: "曾發生過感染或平時較怕跑廁所",
+          empathyReply: "了解您的擔心！待會的摘要也會特別提醒醫師一起評估感染預防方法。"
+        },
+        {
+          value: "hypo",
+          label: "低血糖（冒冷汗、心悸、手抖）",
+          desc: "特別擔心安全風險",
+          empathyReply: "安全絕對第一！我們會特別優先標註低血糖風險低的選項。"
+        },
+        {
+          value: "none",
+          label: "目前沒有特別擔心",
+          desc: "想先了解各類藥物的整體利弊",
+          empathyReply: "太好了！全部 6 題都完成，馬上為您整理專屬的用藥比較與診間摘要。"
+        }
       ]
     }
   ],
@@ -445,7 +537,7 @@ function renderCurrentStep() {
     return;
   }
 
-  let botHtml = `<div class="bubble-step">${escapeHtml(step.title)}</div><div>${escapeHtml(step.prompt)}</div>`;
+  let botHtml = `<div class="bubble-step">${escapeHtml(step.title)}</div><div>${escapeHtml(step.prompt).replaceAll("\n", "<br>")}</div>`;
   if (step.helper) {
     botHtml += `<div class="bubble-helper">${escapeHtml(step.helper)}</div>`;
   }
@@ -514,7 +606,13 @@ function renderCurrentStep() {
       appendBubble("user", labels.map(escapeHtml).join("、"));
       state.currentStepIndex += 1;
       updateProgress();
-      setTimeout(renderCurrentStep, 220);
+      if (step.empathyReply) {
+        el.chatInputArea.innerHTML = "";
+        setTimeout(() => appendBubble("bot", escapeHtml(step.empathyReply)), 180);
+        setTimeout(renderCurrentStep, 520);
+      } else {
+        setTimeout(renderCurrentStep, 220);
+      }
     });
     nav.appendChild(nextBtn);
     el.chatInputArea.appendChild(nav);
@@ -530,7 +628,13 @@ function renderCurrentStep() {
         appendBubble("user", escapeHtml(opt.label));
         state.currentStepIndex += 1;
         updateProgress();
-        setTimeout(renderCurrentStep, 220);
+        if (opt.empathyReply) {
+          el.chatInputArea.innerHTML = "";
+          setTimeout(() => appendBubble("bot", escapeHtml(opt.empathyReply)), 180);
+          setTimeout(renderCurrentStep, 520);
+        } else {
+          setTimeout(renderCurrentStep, 220);
+        }
       });
       grid.appendChild(btn);
     });
@@ -822,6 +926,7 @@ function getOptionLabel(stepId, value) {
 
 function buildSummaryData() {
   const condLabels = (state.answers.conditions || []).map((v) => getOptionLabel("conditions", v));
+  const commitmentLabel = getOptionLabel("commitment", state.answers.commitment);
   const goalLabel = getOptionLabel("goal", state.answers.goal);
   const routeLabel = getOptionLabel("route", state.answers.route);
   const costLabel = getOptionLabel("cost", state.answers.cost);
@@ -837,10 +942,10 @@ function buildSummaryData() {
 
   const questions = [
     `依照我目前的糖化血色素（HbA1c）、腎功能與脂肪肝狀況，適合先考慮「${suggestedDrugs.join("」或「")}」嗎？`,
-    "這個選項的健保給付條件，或採用穩妥劑量時每月大約總支出是多少？",
-    "我原本正在吃的糖尿病藥物（如胰島素或 SU 類）需要配合調整嗎？未來如果要做無痛胃鏡或停藥該怎麼規劃？"
+    `在我目前能輕鬆負擔的預算（${costLabel}）內，這個選項每月實際總支出大約是多少？`,
+    "我原本正在吃的糖尿病藥物（如胰島素或 SU 類）需要配合調整嗎？未來如果要做無痛胃鏡或慢慢停藥該怎麼規劃？"
   ];
-  return { condLabels, goalLabel, routeLabel, costLabel, worryLabel, pickedDrugs, suggestedDrugs, questions };
+  return { condLabels, commitmentLabel, goalLabel, routeLabel, costLabel, worryLabel, pickedDrugs, suggestedDrugs, questions };
 }
 
 function renderSummary() {
@@ -849,6 +954,13 @@ function renderSummary() {
 
   const data = buildSummaryData();
   el.summaryBody.innerHTML = `
+    <div class="summary-block">
+      <h3>我的舒適預算與時間承諾</h3>
+      <div class="summary-tags">
+        <span class="summary-tag highlight">預算：${escapeHtml(data.costLabel)}</span>
+        <span class="summary-tag highlight">時間規劃：${escapeHtml(data.commitmentLabel)}</span>
+      </div>
+    </div>
     <div class="summary-block">
       <h3>我目前的健康狀況勾選</h3>
       <div class="summary-tags">
@@ -860,7 +972,6 @@ function renderSummary() {
       <div class="summary-tags">
         <span class="summary-tag">目標：${escapeHtml(data.goalLabel)}</span>
         <span class="summary-tag">方式：${escapeHtml(data.routeLabel)}</span>
-        <span class="summary-tag">費用：${escapeHtml(data.costLabel)}</span>
         <span class="summary-tag">最在意副作用：${escapeHtml(data.worryLabel)}</span>
       </div>
     </div>
@@ -881,10 +992,11 @@ function getSummaryPlainText() {
   const data = buildSummaryData();
   return [
     "【控糖減重用藥診前偏好摘要】",
+    `• 舒適預算：${data.costLabel}`,
+    `• 時間承諾：${data.commitmentLabel}`,
     `• 健康狀況：${data.condLabels.join("、")}`,
     `• 優先目標：${data.goalLabel}`,
     `• 用藥方式：${data.routeLabel}`,
-    `• 費用考量：${data.costLabel}`,
     `• 最在意副作用：${data.worryLabel}`,
     `• 想討論的選項：${data.suggestedDrugs.join("、")}`,
     "",
