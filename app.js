@@ -76,6 +76,29 @@ const DEFAULT_DATA = {
       ],
       suitableFor: ["極度抗拒打針、偏好口服", "早晨生活作息極規律（能空腹等 30 分鐘）", "溫和控糖與減重目標"],
       summary: "免打針的口服腸泌素入門選擇，適合能嚴格遵守晨間空腹等 30 分鐘規律作息的族群。"
+    },
+    {
+      id: "sglt2i",
+      name: "排糖藥（SGLT2 抑制劑／SGLT2i）",
+      shortName: "SGLT2 排糖藥（口服）",
+      category: "口服",
+      route: "oral",
+      routeLabel: "每日 1 次口服錠劑",
+      glycemicEffect: "中強（常規口服降血糖藥）",
+      glycemicScore: 3,
+      weightLossEffect: "溫和至中等，平均約 3%～5%",
+      weightLossScore: 2,
+      cardioRenal: "具明確保護心臟（心衰竭）與保護腎臟（慢性腎病／蛋白尿）多重效益",
+      costLevel: "nhi",
+      costLabel: "符合條件可享健保給付；若需自費，費用仍明顯比針劑與瑞倍適少很多",
+      hypoRisk: "低（單獨使用時）",
+      commonSideEffects: ["泌尿生殖道感染", "排尿量增加"],
+      cautions: [
+        "需留意適量喝水與清潔，降低泌尿生殖道感染風險",
+        "生病發燒、嚴重食慾不振或手術前後需先詢問醫師是否暫停"
+      ],
+      suitableFor: ["排斥打針、預算考量較精省", "合併心衰竭或慢性腎臟病／蛋白尿", "期待溫和減重與護心腎"],
+      summary: "每日口服、護心腎實證明確且溫和減重（約 3%～5%）；無論健保或自費，費用都比腸泌素針劑與瑞倍適少很多。"
     }
   ],
   personas: [
@@ -443,12 +466,13 @@ const el = {
 };
 
 async function loadExternalData() {
+  const bust = `?v=${Date.now()}`;
   try {
     const [drugsRes, questionsRes, faqRes, personasRes] = await Promise.all([
-      fetch("./data/drugs.json"),
-      fetch("./data/questions.json"),
-      fetch("./data/faq.json"),
-      fetch("./data/personas.json")
+      fetch(`./data/drugs.json${bust}`, { cache: "no-store" }),
+      fetch(`./data/questions.json${bust}`, { cache: "no-store" }),
+      fetch(`./data/faq.json${bust}`, { cache: "no-store" }),
+      fetch(`./data/personas.json${bust}`, { cache: "no-store" })
     ]);
     if (!drugsRes.ok || !questionsRes.ok || !faqRes.ok) return;
     const [drugsData, questionsData, faqData] = await Promise.all([
@@ -715,9 +739,6 @@ function scoreDrugs() {
         if (drug.id === "sglt2i") {
           score += 22;
           reasons.push("口服方便、溫和減重（約 3%～5%）且耐受度佳");
-        } else if (drug.id === "saxenda") {
-          score += 14;
-          reasons.push("可每日彈性退格微調劑量，較易減少初期腸胃不適");
         }
       }
 
@@ -792,13 +813,8 @@ function scoreDrugs() {
         cautions.unshift("您勾選曾有胰臟炎病史，務必先告知醫師評估是否禁用或改用其他藥");
       }
       if ((conds.has("gi_sensitive") || worry === "gi") && glpIds.has(drug.id)) {
-        if (drug.id === "saxenda") {
-          score += 6;
-          reasons.push("可每日微調劑量，對腸胃敏感者較具彈性");
-        } else {
-          score -= 10;
-          cautions.unshift("您較在意腸胃不適，可討論從低劑量慢調並配合少量多餐");
-        }
+        score -= 10;
+        cautions.unshift("您較在意腸胃不適，可討論從低劑量慢調並配合少量多餐");
       }
       if (worry === "uti" && drug.id === "sglt2i") {
         score -= 10;
@@ -833,8 +849,8 @@ function renderDrugResults() {
     const nhiNote = document.createElement("div");
     nhiNote.className = "nhi-note-card";
     nhiNote.innerHTML = `
-      <strong>💚 健保友善提醒（0 元自費優先）</strong>
-      完全沒問題！待會進診間醫師會先幫您規劃 <strong>健保給付藥物（例如排糖藥 SGLT2i）搭配飲食調整</strong>，不用增加額外自費負擔。下方也保留目前臨床最主流的 <strong>3 款減重腸泌素</strong>供您認識與未來參考。
+      <strong>💚 預算友善提醒</strong>
+      完全沒問題！待會進診間醫師會優先幫您評估 <strong>排糖藥（SGLT2i）搭配飲食調整</strong>（符合條件可享健保給付；若需自費，費用也比針劑與瑞倍適少很多）。下方也列出其他 <strong>3 款主流腸泌素</strong>供您比較參考。
     `;
     el.drugList.appendChild(nhiNote);
   }
