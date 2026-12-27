@@ -1,0 +1,73 @@
+{
+  "_meta": {
+    "status": "notebooklm_synced",
+    "sourceNotebook": "AI Diabesity SDM",
+    "note": "互動問答流程已結合 AI Diabesity SDM 關鍵決策點（脂肪肝／MASH、嚴重高血糖、心腎保護、健保 0 元自費方案、作息規律度）。",
+    "lastUpdated": "2026-12-27"
+  },
+  "steps": [
+    {
+      "id": "conditions",
+      "type": "multi",
+      "title": "第一步：您的健康狀況",
+      "prompt": "您好！進診間前，我可以用 2 分鐘幫您整理適合討論的控糖減重方向。請問您目前是否有以下狀況？（可複選，沒有可直接按「下一步」）",
+      "helper": "這個資料只留在您的手機裡，不會傳送到網路。",
+      "options": [
+        { "value": "cvd", "label": "曾有心血管疾病／高風險", "desc": "例如心肌梗塞、中風、裝支架或醫師曾提醒" },
+        { "value": "mash", "label": "脂肪肝／肝指數偏高", "desc": "超音波有脂肪肝或醫師提過脂肪肝炎（MASH）" },
+        { "value": "hf", "label": "心衰竭", "desc": "心臟幫浦功能較弱或容易喘、下肢水腫" },
+        { "value": "ckd", "label": "慢性腎臟病／蛋白尿", "desc": "腎功能指數偏低或尿液檢查有蛋白尿" },
+        { "value": "high_a1c", "label": "血糖非常高或莫名消瘦", "desc": "例如 HbA1c > 10%、極度口渴多尿" },
+        { "value": "gi_sensitive", "label": "腸胃比較敏感", "desc": "平時容易噁心、脹氣、胃食道逆流或腹瀉" },
+        { "value": "pancreatitis", "label": "曾有胰臟炎病史", "desc": "醫師需特別評估是否適合腸泌素" },
+        { "value": "hypo_concern", "label": "曾經低血糖或需開車輪班", "desc": "特別擔心低血糖風險" },
+        { "value": "none", "label": "以上都沒有／不確定", "exclusive": true }
+      ]
+    },
+    {
+      "id": "goal",
+      "type": "single",
+      "title": "第二步：這次最希望達成的目標",
+      "prompt": "如果要在控制血糖與體重之間排先後順序，您目前最希望達成什麼？",
+      "options": [
+        { "value": "strong_weight_loss", "label": "希望有明顯的減重效果", "desc": "除了控糖，也想盡可能減輕體重與消除內臟脂肪" },
+        { "value": "organ_protection", "label": "優先保護心臟、腎臟與肝臟", "desc": "希望能降低未來心腎併發症與脂肪肝惡化風險" },
+        { "value": "gentle_safe", "label": "穩穩控糖、少副作用最重要", "desc": "減重慢慢來沒關係，先求舒服好配合" }
+      ]
+    },
+    {
+      "id": "route",
+      "type": "single",
+      "title": "第三步：用藥方式與生活作息",
+      "prompt": "您對於「打針」或「吃藥」的接受程度如何？",
+      "options": [
+        { "value": "oral_only", "label": "只想考慮口服藥", "desc": "目前不想打針（若選口服腸泌素需早上空腹等 30 分鐘）" },
+        { "value": "weekly_ok", "label": "可以接受每週打一次針", "desc": "一週一次最方便，也適合輪班或早上趕時間的人" },
+        { "value": "any", "label": "口服或打針都可以", "desc": "只要適合我，我都願意跟醫師討論" }
+      ]
+    },
+    {
+      "id": "cost",
+      "type": "single",
+      "title": "第四步：費用與健保考量",
+      "prompt": "在長期用藥的費用上，您比較傾向哪一種方式？",
+      "options": [
+        { "value": "nhi_first", "label": "優先考慮健保給付（0 元自費減重）", "desc": "希望先用健保核准藥物搭配生活調整" },
+        { "value": "mixed_ok", "label": "可接受部分自費討論（約 NT$ 3,000～5,000／月）", "desc": "例如採穩妥半劑量維持策略" },
+        { "value": "self_pay_ok", "label": "若效果明顯，可評估更高階自費", "desc": "把大幅減重與代謝改善放在最優先" }
+      ]
+    },
+    {
+      "id": "side_effect_worry",
+      "type": "single",
+      "title": "第五步：最在意的副作用",
+      "prompt": "您最擔心或最不想遇到的副作用是哪一種？",
+      "options": [
+        { "value": "gi", "label": "噁心、脹氣、腹瀉等腸胃不適", "desc": "擔心影響食慾與日常生活" },
+        { "value": "uti", "label": "泌尿道／生殖器感染或頻尿", "desc": "曾發生過感染或平時較怕跑廁所" },
+        { "value": "hypo", "label": "低血糖（冒冷汗、心悸、手抖）", "desc": "特別擔心安全風險" },
+        { "value": "none", "label": "目前沒有特別擔心", "desc": "想先了解各類藥物的整體利弊" }
+      ]
+    }
+  ]
+}

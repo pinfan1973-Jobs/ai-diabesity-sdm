@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>控糖減重用藥小幫手｜診前醫病共享決策（SDM）</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 頂部標題列 -->
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">💬</div>
+          <div>
+            <h1 class="brand-title">控糖減重用藥小幫手</h1>
+            <p class="brand-subtitle">診前 2 分鐘互動了解 · 帶進診間跟醫師討論</p>
+          </div>
+        </div>
+        <button id="restartBtn" class="btn-ghost no-print" type="button" hidden>
+          重新開始
+        </button>
+      </div>
+      <div class="progress-track" aria-hidden="true">
+        <div id="progressBar" class="progress-fill" style="width: 0%"></div>
+      </div>
+    </header>
+
+    <!-- 醫療免責與隱私提醒條 -->
+    <div class="notice-banner no-print">
+      <strong>溫馨提醒：</strong>本工具僅協助您在進診間前了解常見用藥方向，<strong>不取代醫師診斷與處方</strong>。您的點選只留在這支手機裡，不會上傳至任何伺服器。
+    </div>
+
+    <main class="app-main">
+      <!-- 歡迎畫面 -->
+      <section id="welcomeSection" class="card welcome-card">
+        <div class="welcome-badge">醫病共享決策（SDM）診前工具</div>
+        <h2>進診間前，先了解哪類控糖減重藥最適合跟醫師討論</h2>
+        <p class="welcome-desc">
+          只需要點選 <strong>5 個簡單問題</strong>，完全不用打字。完成後會幫您整理：
+        </p>
+        <ul class="welcome-list">
+          <li>✓ 可能適合您的藥物選項與優缺點比較</li>
+          <li>✓ 常見問題白話解答（打針痛不痛、噁心怎麼辦…）</li>
+          <li>✓ 一頁精簡摘要，直接給醫師看或截圖帶進診間</li>
+        </ul>
+        <button id="startBtn" class="btn-primary btn-lg" type="button">
+          開始互動對話（約 2 分鐘）
+        </button>
+        <p class="template-hint" id="dataStatusHint"></p>
+      </section>
+
+      <!-- 對話式互動區 -->
+      <section id="chatSection" class="chat-section" hidden>
+        <div id="chatLog" class="chat-log" aria-live="polite"></div>
+        <div id="chatInputArea" class="chat-input-area"></div>
+      </section>
+
+      <!-- 結果區（分頁） -->
+      <section id="resultSection" class="result-section" hidden>
+        <div class="result-tabs no-print" role="tablist" aria-label="結果檢視頁籤">
+          <button class="tab-btn active" role="tab" aria-selected="true" data-tab="drugsTab" type="button">
+            適合討論的藥物
+          </button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="faqTab" type="button">
+            常見問題 Q&amp;A
+          </button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="summaryTab" type="button">
+            帶進診間摘要
+          </button>
+        </div>
+
+        <!-- 分頁 1：藥物比較卡片 -->
+        <div id="drugsTab" class="tab-panel active" role="tabpanel">
+          <div class="section-intro">
+            <h2>以下選項依您的偏好排序</h2>
+            <p>請勾選 <strong>1～2 個</strong>您想優先了解的選項，它們會自動放進「帶進診間摘要」裡。</p>
+          </div>
+          <div id="drugList" class="drug-list"></div>
+          <div class="panel-cta no-print">
+            <button class="btn-primary btn-lg" type="button" id="goSummaryBtn">
+              查看帶進診間摘要 →
+            </button>
+          </div>
+        </div>
+
+        <!-- 分頁 2：常見問題 Q&A -->
+        <div id="faqTab" class="tab-panel" role="tabpanel" hidden>
+          <div class="section-intro">
+            <h2>常見問題白話解答</h2>
+            <p>點選您想了解的問題，衛教小幫手會立即為您說明。</p>
+          </div>
+          <div id="faqCategories" class="faq-categories"></div>
+          <div id="faqList" class="faq-list"></div>
+          <div id="faqChatPreview" class="faq-chat-preview" hidden></div>
+        </div>
+
+        <!-- 分頁 3：帶進診間的 SDM 摘要 -->
+        <div id="summaryTab" class="tab-panel" role="tabpanel" hidden>
+          <div class="card summary-card" id="summaryContent">
+            <div class="summary-header">
+              <h2>給醫師參考：我的診前偏好摘要</h2>
+              <span class="summary-date" id="summaryDate"></span>
+            </div>
+            <div id="summaryBody" class="summary-body"></div>
+            <div class="summary-questions">
+              <h3>建議我可以問醫師的問題</h3>
+              <ul id="suggestedQuestions"></ul>
+            </div>
+            <p class="summary-disclaimer">
+              ※ 以上為病人診前自我整理之偏好與疑問，實際處方與調整仍需由醫師綜合抽血數值（如 HbA1c、腎功能 eGFR、蛋白尿）與病史決定。
+            </p>
+          </div>
+
+          <div class="summary-actions no-print">
+            <button id="copySummaryBtn" class="btn-primary" type="button">
+              複製摘要文字
+            </button>
+            <button id="printSummaryBtn" class="btn-secondary" type="button">
+              列印 / 另存 PDF
+            </button>
+          </div>
+          <p id="copyToast" class="copy-toast" aria-live="polite"></p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer no-print">
+      <p>糖尿病合併體重管理 · 醫病共享決策（SDM）輔助原型</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
