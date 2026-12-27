@@ -141,6 +141,15 @@
 
         <!-- 分頁 3：帶進診間的 SDM 摘要 -->
         <div id="summaryTab" class="tab-panel" role="tabpanel" hidden>
+          <div class="summary-log-box summary-log-top no-print">
+            <div class="summary-log-title">📊 幫醫師團隊記錄匿名偏好（選填）</div>
+            <p class="summary-log-note">僅記錄匿名偏好與提問，<strong>絕不包含姓名、病歷號或聯絡方式</strong>。</p>
+            <button id="saveRecordBtn" class="btn-record" type="button">
+              ✓ 匿名記錄本次結果（供醫師團隊統計回顧）
+            </button>
+          </div>
+          <p id="copyToast" class="copy-toast" aria-live="polite"></p>
+
           <div class="card summary-card" id="summaryContent">
             <div class="summary-header">
               <h2>給醫師參考：我的診前偏好摘要</h2>
@@ -164,13 +173,6 @@
               列印 / 另存 PDF
             </button>
           </div>
-          <div class="summary-log-box no-print">
-            <button id="saveRecordBtn" class="btn-record" type="button">
-              ✓ 匿名記錄本次結果（供醫師團隊統計回顧）
-            </button>
-            <p class="summary-log-note">僅記錄匿名偏好與提問，<strong>絕不包含姓名、病歷號或聯絡方式</strong>。</p>
-          </div>
-          <p id="copyToast" class="copy-toast" aria-live="polite"></p>
         </div>
       </section>
     </main>
