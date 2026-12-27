@@ -64,7 +64,7 @@ const DEFAULT_DATA = {
       glycemicScore: 4,
       weightLossEffect: "T2D 平均 4.0%～5.7%（約 3.6～5.1 公斤）",
       weightLossScore: 3,
-      cardioRenal: "具備基礎心血管安全性",
+      cardioRenal": "具備基礎心血管安全性",
       costLevel: "mixed",
       costLabel: "自費純藥費約 NT$ 2,500～5,500／月（中低劑量含看診約 3,500～6,000／月）",
       hypoRisk: "低（單獨使用時）",
@@ -76,119 +76,6 @@ const DEFAULT_DATA = {
       ],
       suitableFor: ["極度抗拒打針、偏好口服", "早晨生活作息極規律（能空腹等 30 分鐘）", "溫和控糖與減重目標"],
       summary: "免打針的口服腸泌素入門選擇，適合能嚴格遵守晨間空腹等 30 分鐘規律作息的族群。"
-    },
-    {
-      id: "ozempic",
-      name: "胰妥讚（Ozempic）｜Semaglutide（控糖針）",
-      shortName: "胰妥讚（糖尿病週針）",
-      category: "針劑",
-      route: "weekly_injection",
-      routeLabel: "每週固定 1 次皮下注射（0.25 mg 起逐步調升至 1 mg）",
-      glycemicEffect: "強（台灣核准用於第二型糖尿病治療）",
-      glycemicScore: 4,
-      weightLossEffect: "具顯著減重附帶效益（惟非台灣核准之單純減重專用藥）",
-      weightLossScore: 4,
-      cardioRenal: "台灣核准仿單包含糖尿病相關心血管及腎臟風險降低用途",
-      costLevel: "nhi",
-      costLabel: "符合條件之第二型糖尿病可評估健保給付；單純減重屬仿單外自費使用（Off-label）",
-      hypoRisk: "低（併用胰島素／SU 類須防低血糖）",
-      commonSideEffects: ["噁心、嘔吐、腹脹", "腹瀉或便秘", "食慾下降"],
-      cautions: [
-        "台灣核准適應症為第二型糖尿病；用於非糖尿病減重屬 Off-label use（可能影響藥害救濟審查）",
-        "留意膽囊疾病、脫水急性腎損傷、胰臟炎、視網膜病變與罕見 NAION 警訊",
-        "不可自行加量或縮短施打間隔"
-      ],
-      suitableFor: ["符合適應症之第二型糖尿病患者", "合併肥胖且具心腎風險、希望評估健保給付者"],
-      summary: "台灣核准用於第二型糖尿病控糖與降低心腎風險的每週 GLP-1 針劑；若用於單純減重屬仿單外使用，須充分知情同意。"
-    },
-    {
-      id: "saxenda",
-      name: "善纖達（Saxenda）｜Liraglutide（每日針）",
-      shortName: "善纖達（每日 GLP-1 針）",
-      category: "針劑",
-      route: "daily_injection",
-      routeLabel: "每日固定 1 次皮下注射（筆型旋鈕可 0.6～3.0 mg 彈性微調）",
-      glycemicEffect: "穩定控糖（經典 GLP-1 促效劑）",
-      glycemicScore: 3,
-      weightLossEffect: "平均約 5%～8%",
-      weightLossScore: 3,
-      cardioRenal: "具心血管保護（LEADER）與改善脂肪肝／發炎（LEAN）實證",
-      costLevel: "self_pay",
-      costLabel: "自費減重適應症（約 NT$ 6,000～12,000／月，視劑量支數而定）",
-      hypoRisk: "低（單獨使用時）",
-      commonSideEffects: ["初期噁心、反胃、胃飽脹", "便秘、腹瀉", "打嗝有異味（可每日退格微調減緩）"],
-      cautions: [
-        "需每日施打、外出須攜帶針頭與酒精棉片",
-        "禁忌症同 GLP-1 類（MTC、MEN 2、胰臟炎病史、懷孕／哺乳）及 NAION 警訊"
-      ],
-      suitableFor: ["腸胃極為敏感、希望每天彈性微調劑量", "重視長期心血管與脂肪肝實證"],
-      summary: "臨床歷史悠久、可每日彈性微調劑量來減輕腸胃不適的經典 GLP-1 針劑。"
-    },
-    {
-      id: "sglt2i",
-      name: "排糖藥（SGLT2 抑制劑／SGLT2i）",
-      shortName: "SGLT2 排糖藥（健保口服）",
-      category: "口服",
-      route: "oral",
-      routeLabel: "每日 1 次口服錠劑",
-      glycemicEffect: "中強（常規口服降血糖藥）",
-      glycemicScore: 3,
-      weightLossEffect: "溫和至中等，平均約 3%～5%",
-      weightLossScore: 2,
-      cardioRenal: "具明確保護心臟（心衰竭）與保護腎臟（慢性腎病／蛋白尿）多重效益",
-      costLevel: "nhi",
-      costLabel: "多數符合健保給付條件（純健保 0 元自費減重方案核心）",
-      hypoRisk: "低（單獨使用時）",
-      commonSideEffects: ["泌尿生殖道感染", "排尿量增加"],
-      cautions: [
-        "需留意適量喝水與清潔，降低泌尿生殖道感染風險",
-        "生病發燒、嚴重食慾不振或手術前後需先詢問醫師是否暫停"
-      ],
-      suitableFor: ["排斥打針、預算有限（優先健保給付）", "合併心衰竭或慢性腎臟病", "期待溫和減重與護心腎"],
-      summary: "具健保給付、0 元自費負擔且兼顧護心腎與溫和減重（約 3%～5%）的親民口服降糖藥。"
-    },
-    {
-      id: "insulin-frc",
-      name: "基礎胰島素／胰島素＋腸泌素複方（Xultophy／Soliqua）",
-      shortName: "基礎胰島素／雙效複方針",
-      category: "針劑",
-      route: "daily_injection",
-      routeLabel: "皮下注射（筆型針劑）",
-      glycemicEffect: "強效且直接（降糖無天花板，穩固空腹與飯後血糖）",
-      glycemicScore: 5,
-      weightLossEffect: "單用胰島素體重持平或微增；複方（FRC）可藉腸泌素抵消增重顧慮",
-      weightLossScore: 2,
-      cardioRenal: "迅速解除高血糖毒性，保護全身血管",
-      costLevel: "nhi",
-      costLabel: "基礎胰島素健保給付明確普遍",
-      hypoRisk: "中（需定時進食並留意低血糖；併用減重飲食時須動態調降劑量）",
-      commonSideEffects: ["注射局部反應", "低血糖（心悸、手抖、冒冷汗）", "複方需兼顧 GLP-1 腸胃反應"],
-      cautions: [
-        "劑量調整需細緻並配合定時進食",
-        "複方（Xultophy／Soliqua）同受 GLP-1 類禁忌與 NAION 警訊規範"
-      ],
-      suitableFor: ["嚴重高血糖（如 HbA1c > 10%～11%、口渴多尿、快速消瘦）", "嚴重胃輕癱或胰臟炎病史無法使用單一腸泌素", "空腹血糖高但擔心打胰島素變胖者（可討論複方）"],
-      summary: "不可或缺的血糖救援底座；與腸泌素並非二選一，複方更能兼顧穩固空腹血糖與控制食慾。"
-    },
-    {
-      id: "xenical",
-      name: "羅氏鮮（Xenical®／Orlistat，油脂吸收抑制劑）",
-      shortName: "羅氏鮮（口服排油）",
-      category: "口服",
-      route: "oral",
-      routeLabel: "口服錠劑",
-      glycemicEffect: "非降糖藥物",
-      glycemicScore: 1,
-      weightLossEffect: "溫和至中等，約 3%～5%",
-      weightLossScore: 2,
-      cardioRenal: "筆記本未提及額外心腎效益",
-      costLevel: "mixed",
-      costLabel: "純自費減重口服藥，費用中等",
-      hypoRisk: "極低",
-      commonSideEffects: ["油脂便", "排氣頻率增加"],
-      cautions: ["停藥後若未建立良好飲食習慣，容易逐漸回到原點"],
-      suitableFor: ["排斥打針", "減重目標期待溫和且預算有限者"],
-      summary: "透過抑制腸胃道油脂吸收達到溫和減重的傳統口服藥，須留意油脂便副作用。"
     }
   ],
   personas: [
@@ -792,7 +679,7 @@ function scoreDrugs() {
   const worry = state.answers.side_effect_worry;
   const personaId = state.answers.persona;
   const activePersona = state.personas.find((p) => p.id === personaId);
-  const glpIds = new Set(["mounjaro", "wegovy", "rybelsus", "ozempic", "saxenda"]);
+  const glpIds = new Set(["mounjaro", "wegovy", "rybelsus"]);
 
   return state.drugs
     .map((drug) => {
@@ -942,8 +829,18 @@ function renderDrugResults() {
   const ranked = scoreDrugs();
   el.drugList.innerHTML = "";
 
+  if (state.answers.cost === "nhi_first") {
+    const nhiNote = document.createElement("div");
+    nhiNote.className = "nhi-note-card";
+    nhiNote.innerHTML = `
+      <strong>💚 健保友善提醒（0 元自費優先）</strong>
+      完全沒問題！待會進診間醫師會先幫您規劃 <strong>健保給付藥物（例如排糖藥 SGLT2i）搭配飲食調整</strong>，不用增加額外自費負擔。下方也保留目前臨床最主流的 <strong>3 款減重腸泌素</strong>供您認識與未來參考。
+    `;
+    el.drugList.appendChild(nhiNote);
+  }
+
   ranked.forEach(({ drug, reasons, cautions }, index) => {
-    const isTop = index < 2;
+    const isTop = index === 0;
     const isPicked = state.pickedDrugIds.has(drug.id);
     const card = document.createElement("article");
     card.className = `drug-card${isTop ? " top-match" : ""}${isPicked ? " picked" : ""}`;

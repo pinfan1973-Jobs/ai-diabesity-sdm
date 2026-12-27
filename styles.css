@@ -427,6 +427,21 @@ button {
 }
 
 /* Drug cards */
+.nhi-note-card {
+  background: #f0fdfa;
+  border: 2px solid #5eead4;
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  margin-bottom: 14px;
+  font-size: 0.96rem;
+}
+
+.nhi-note-card strong {
+  color: var(--primary-hover);
+  display: block;
+  margin-bottom: 4px;
+}
+
 .drug-list {
   display: grid;
   gap: 14px;
