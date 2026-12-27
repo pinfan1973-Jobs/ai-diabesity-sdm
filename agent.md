@@ -43,6 +43,8 @@
 - `clinic-qr.png` — 600×600 高解析 QR code 圖片
 - `qr-poster.html` — 可直接列印的候診區 QR code 海報頁
 - `NOTEBOOKLM_IMPORT_GUIDE.md` — 從 NotebookLM 匯入資料的提示詞指南
+- `google-apps-script/Code.gs` — Google Sheet 匿名統計接收程式
+- `GOOGLE_SHEET_SETUP.md` — Google Sheet 3 分鐘設定教學
 - `agent.md` — 本專案說明與維護指引
 
 ## 開發與維護規範（Agent 指引）

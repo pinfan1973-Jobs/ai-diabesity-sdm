@@ -1,3 +1,7 @@
+// Google Sheet 匿名統計 Web App 網址（依照 GOOGLE_SHEET_SETUP.md 部署後填入）
+// 留空時，網頁所有功能仍正常運作，僅不會送出匿名統計
+const SHEET_WEBHOOK_URL = "";
+
 // 預設資料（離線/直接雙擊 index.html 開啟時的同步 fallback）
 // 已同步自 Gemini NotebookLM「AI Diabesity SDM」（2026-12-27）
 // 部署在伺服器（如 GitHub Pages）時，會優先讀取 data/*.json
@@ -441,6 +445,8 @@ const state = {
   openFaqId: null,
   extraQuestions: [],
   aiInitialized: false,
+  sessionId: "",
+  recordSaved: false,
   loadedSource: "local_fallback"
 };
 
@@ -462,6 +468,7 @@ const el = {
   suggestedQuestions: document.getElementById("suggestedQuestions"),
   copySummaryBtn: document.getElementById("copySummaryBtn"),
   printSummaryBtn: document.getElementById("printSummaryBtn"),
+  saveRecordBtn: document.getElementById("saveRecordBtn"),
   copyToast: document.getElementById("copyToast"),
   goSummaryBtn: document.getElementById("goSummaryBtn"),
   dataStatusHint: document.getElementById("dataStatusHint"),
@@ -522,13 +529,26 @@ function updateProgress() {
   el.progressBar.style.width = `${pct}%`;
 }
 
+function generateSessionId() {
+  const d = new Date();
+  const ymd = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}`;
+  const rand = Math.random().toString(36).slice(2, 6).toUpperCase();
+  return `SDM-${ymd}-${rand}`;
+}
+
 function startFlow() {
   state.currentStepIndex = 0;
   state.answers = {};
   state.pickedDrugIds.clear();
   state.extraQuestions = [];
   state.aiInitialized = false;
+  state.sessionId = generateSessionId();
+  state.recordSaved = false;
   if (el.aiChatLog) el.aiChatLog.innerHTML = "";
+  if (el.saveRecordBtn) {
+    el.saveRecordBtn.disabled = false;
+    el.saveRecordBtn.textContent = "✓ 匿名記錄本次結果（供醫師團隊統計回顧）";
+  }
   el.welcomeSection.hidden = true;
   el.resultSection.hidden = true;
   el.chatSection.hidden = false;
@@ -1337,6 +1357,52 @@ el.copySummaryBtn.addEventListener("click", async () => {
 });
 
 el.printSummaryBtn.addEventListener("click", () => window.print());
+
+async function submitAnonymousRecord() {
+  if (state.recordSaved) return;
+  if (!SHEET_WEBHOOK_URL) {
+    el.copyToast.textContent = "尚未連結 Google Sheet 接收網址（請依 GOOGLE_SHEET_SETUP.md 設定 SHEET_WEBHOOK_URL）。";
+    return;
+  }
+  const data = buildSummaryData();
+  const ranked = scoreDrugs();
+  const payload = {
+    sessionId: state.sessionId || generateSessionId(),
+    budget: data.costLabel,
+    commitment: data.commitmentLabel,
+    persona: data.activePersona ? data.activePersona.label : "未選／跳過",
+    conditions: data.condLabels.join("、"),
+    goal: data.goalLabel,
+    route: data.routeLabel,
+    sideEffectWorry: data.worryLabel,
+    top1: ranked[0]?.drug.shortName || "",
+    top2: ranked[1]?.drug.shortName || "",
+    pickedDrugs: data.pickedDrugs.join("、"),
+    extraQuestions: state.extraQuestions.join(" | ")
+  };
+
+  el.saveRecordBtn.disabled = true;
+  el.saveRecordBtn.textContent = "送出中…";
+  try {
+    await fetch(SHEET_WEBHOOK_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    });
+    state.recordSaved = true;
+    el.saveRecordBtn.textContent = "✓ 已匿名記錄，感謝您的回饋！";
+    el.copyToast.textContent = `已匿名記錄本次偏好（代號：${payload.sessionId}），不含任何個資。`;
+  } catch {
+    el.saveRecordBtn.disabled = false;
+    el.saveRecordBtn.textContent = "✓ 匿名記錄本次結果（供醫師團隊統計回顧）";
+    el.copyToast.textContent = "目前網路連線不穩，暫時無法送出；您仍可直接截圖或複製摘要給醫師。";
+  }
+}
+
+if (el.saveRecordBtn) {
+  el.saveRecordBtn.addEventListener("click", submitAnonymousRecord);
+}
 
 // AI 衛教小幫手事件
 if (el.aiChatForm && el.aiChatInput) {

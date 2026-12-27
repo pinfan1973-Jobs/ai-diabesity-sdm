@@ -865,6 +865,39 @@ button {
   gap: 10px;
 }
 
+.summary-log-box {
+  margin-top: 12px;
+  text-align: center;
+}
+
+.btn-record {
+  width: 100%;
+  background: #f0fdfa;
+  color: var(--primary-hover);
+  border: 1.5px solid #5eead4;
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: 0.96rem;
+  font-weight: 600;
+  min-height: 46px;
+  transition: background 0.15s ease;
+}
+
+.btn-record:hover:not(:disabled) {
+  background: var(--primary-soft);
+}
+
+.btn-record:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+
+.summary-log-note {
+  margin: 6px 0 0;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
 .copy-toast {
   text-align: center;
   min-height: 22px;
