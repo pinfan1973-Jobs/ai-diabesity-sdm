@@ -191,6 +191,88 @@ const DEFAULT_DATA = {
       summary: "透過抑制腸胃道油脂吸收達到溫和減重的傳統口服藥，須留意油脂便副作用。"
     }
   ],
+  personas: [
+    {
+      id: "sales",
+      label: "外勤業務／常跑客戶應酬",
+      pain: "常在外面跑客戶、飯局多，不便隨身帶冷藏針劑與針具",
+      recommendedDrugId: "rybelsus",
+      reason: "口服免帶針具與保冷袋，隱蔽性與便利度高，能自然減少應酬大吃大喝",
+      tip: "早上起床第一件事就要先空腹吞藥，等滿 30 分鐘後再去買早餐或喝咖啡，避免因趕著出門拜訪客戶而影響藥物吸收。"
+    },
+    {
+      id: "driver",
+      label: "長途司機／常在外面開車",
+      pain: "作息日夜顛倒、超商便當居多，怕低血糖頭暈且不便帶藥上車",
+      recommendedDrugId: "mounjaro",
+      reason: "一週只需休假在家打一次，不怕車內高溫破壞藥性，且消內臟脂肪與降三酸甘油酯最強",
+      tip: "初期食慾會大幅下降，車上需常備茶葉蛋、豆漿等優質蛋白，避免長途駕駛整天不吃造成體力虛脫。"
+    },
+    {
+      id: "homemaker",
+      label: "全職家庭主婦／備餐家長",
+      pain: "常做全家三餐、容易順手吃剩菜或開冰箱，合併脂肪肝風險",
+      recommendedDrugId: "wegovy",
+      reason: "護肝消炎實證最充足，能提升飽足感並自然阻斷順手撿菜尾與吃零食的習慣",
+      tip: "趁著一年藥效期，將全家菜單同步微調為「少油炸、多蔬菜原型食物」，順便重塑家庭健康飲食習慣。"
+    },
+    {
+      id: "shift_worker",
+      label: "輪三班護理師／輪班技術員",
+      pain: "沒有固定早晨起床時間，極難落實早起空腹等 30 分鐘規定",
+      recommendedDrugId: "wegovy",
+      reason: "固定休假日每週打一次，不受日夜班別切換干擾，免除早晨空腹等待困擾",
+      tip: "大夜班下班若胃口被壓制，不要直接空腹入睡，應先補充足量水分與少許蛋白質，預防排便不順。"
+    },
+    {
+      id: "executive",
+      label: "高階主管／頻繁出差",
+      pain: "壓力大、時間成本高、跨國差旅頻繁，希望高效率減脂減重",
+      recommendedDrugId: "mounjaro",
+      reason: "雙機轉提供最強降脂減重與縮腰圍效益，配合週末每週施打一次不影響平日會議與差旅",
+      tip: "不可因藥效強而忽視肌力訓練，差旅期間應維持阻力運動，保住骨骼肌量。"
+    },
+    {
+      id: "senior",
+      label: "退休銀髮族／長輩",
+      pain: "腸胃較弱、常吃多種慢性病藥，害怕自己打針或嚴重嘔吐",
+      recommendedDrugId: "rybelsus",
+      reason: "從低劑量 3 mg 口服起步，心理接受度高、減重溫和穩健，較不易引發肌少症",
+      tip: "床頭放一小杯水（約半杯），早上醒來第一件事先吃這顆，30 分鐘後再吃降血壓等其他常規藥物與早餐。"
+    },
+    {
+      id: "food_vendor",
+      label: "餐飲老闆／夜市攤販",
+      pain: "營業時間長、收攤常在半夜大吃消夜，合併胃酸逆流與高血糖",
+      recommendedDrugId: "mounjaro",
+      reason: "強力關閉深夜高熱量與炸物食慾，同時強效壓制高血糖與胰島素阻抗",
+      tip: "收攤後即使想吃東西也需嚴格克制，因胃排空放慢，深夜進食易加重胃酸逆流。"
+    },
+    {
+      id: "office",
+      label: "久坐上班族／內勤行政會計",
+      pain: "朝九晚五作息固定但缺乏運動，下午常有手搖飲與甜點誘惑",
+      recommendedDrugId: "rybelsus",
+      reason: "作息穩定最容易養成空腹吞藥等 30 分鐘的習慣，並能壓抑下午茶甜食慾望",
+      tip: "服藥時水不可喝超過半杯，且服藥後的 30 分鐘內不可偷喝任何黑咖啡或無糖茶。"
+    },
+    {
+      id: "cardiac_history",
+      label: "曾有心肌梗塞／心臟支架病史",
+      pain: "心血管疾病風險極高，最擔心再次中風或心肌梗塞",
+      recommendedDrugId: "wegovy",
+      reason: "擁有 SELECT 試驗背書，證實降低 20% 重大心血管事件並顯著抗血管發炎",
+      tip: "應定期追蹤血壓與心跳，並持續配合心臟科用藥，不可擅自停用抗血小板藥物。"
+    },
+    {
+      id: "freelancer",
+      label: "接案設計師／自由創作者",
+      pain: "常熬夜趕稿、整天忘記吃飯後暴飲暴食點外送，容易胃不適",
+      recommendedDrugId: "wegovy",
+      reason: "每週一次不受趕稿熬夜影響，並能撫平「飢餓一整天後暴食」的惡性循環",
+      tip: "工作桌旁需準備常溫水與小份量原型堅果，避免長時間不吃後突然進食引發胃痙攣或嚴重噁心。"
+    }
+  ],
   steps: [
     {
       id: "cost",
@@ -246,9 +328,28 @@ const DEFAULT_DATA = {
       ]
     },
     {
+      id: "persona",
+      type: "single",
+      title: "第三步：您的職業／生活作息型態",
+      prompt: "不同工作作息會影響藥物方不方便配合。請問您平常的生活節奏最接近哪一種？（沒有很像的也可以直接跳過）",
+      options: [
+        { value: "sales", label: "外勤業務／常跑客戶應酬", desc: "不便隨身帶冷藏針具", empathyReply: "了解！外勤跑客戶確實最需要方便、不引人注目的方式。" },
+        { value: "driver", label: "長途司機／常在外面開車", desc: "作息日夜顛倒、超商便當居多", empathyReply: "辛苦了！開車安全絕對第一，待會會特別提醒您車上補給的小撇步。" },
+        { value: "homemaker", label: "全職家庭主婦／備餐家長", desc: "常煮三餐、容易順手吃剩菜", empathyReply: "非常懂那種不想浪費食物的心情！這其實是可以靠藥物跟飲食微調一起改善的。" },
+        { value: "shift_worker", label: "輪三班護理師／輪班技術員", desc: "沒有固定早晨起床時間", empathyReply: "輪班真的很耗體力！我們會幫您特別留意不需要早起空腹乾等的選項。" },
+        { value: "executive", label: "高階主管／頻繁出差", desc: "壓力大、時間成本高、跨國差旅", empathyReply: "明白！我們會優先考量高效率且不影響差旅節奏的選項。" },
+        { value: "senior", label: "退休銀髮族／長輩", desc: "重視安全溫和、平常有其他慢性病藥", empathyReply: "完全理解！長輩我們會把溫和好配合與保留肌力放在第一位。" },
+        { value: "food_vendor", label: "餐飲老闆／夜市攤販", desc: "收攤常在半夜、容易吃消夜", empathyReply: "餐飲業真的超辛苦！待會會特別幫您附上防深夜胃酸逆流的提醒。" },
+        { value: "office", label: "久坐上班族／內勤行政會計", desc: "作息固定、下午常有甜點手搖飲", empathyReply: "固定作息其實超加分，無論口服或每週針劑都更容易養成習慣！" },
+        { value: "cardiac_history", label: "曾有心肌梗塞／心臟支架病史", desc: "最擔心再次心血管事件", empathyReply: "保護心臟血管絕對是首要任務，待會會優先標示具實證的護心選項。" },
+        { value: "freelancer", label: "接案設計師／自由創作者", desc: "常熬夜趕稿、作息不規律", empathyReply: "懂那種靈感一來忘記吃飯的感覺！每週一次的節奏往往比較不會漏掉。" },
+        { value: "none", label: "以上都不太像／先跳過", empathyReply: "沒問題！我們接著看健康狀況就好。" }
+      ]
+    },
+    {
       id: "conditions",
       type: "multi",
-      title: "第三步：您的健康狀況",
+      title: "第四步：您的健康狀況",
       prompt: "為了幫您優先找出真正有保護價值的選項，請問您目前是否有以下狀況？（可複選，沒有可直接按「下一步」）",
       empathyReply: "收到！我已經幫您記下這些重點，待會會優先把保護力與安全性都考慮進去。",
       options: [
@@ -266,7 +367,7 @@ const DEFAULT_DATA = {
     {
       id: "goal",
       type: "single",
-      title: "第四步：這次最希望達成的目標",
+      title: "第五步：這次最希望達成的目標",
       prompt: "如果要在控制血糖與體重之間排先後順序，您目前最希望達成什麼？",
       options: [
         {
@@ -292,7 +393,7 @@ const DEFAULT_DATA = {
     {
       id: "route",
       type: "single",
-      title: "第五步：用藥方式與生活作息",
+      title: "第六步：用藥方式與生活作息",
       prompt: "您對於「打針」或「吃藥」的接受程度如何？",
       options: [
         {
@@ -343,7 +444,7 @@ const DEFAULT_DATA = {
           value: "none",
           label: "目前沒有特別擔心",
           desc: "想先了解各類藥物的整體利弊",
-          empathyReply: "太好了！全部 6 題都完成，馬上為您整理專屬的用藥比較與診間摘要。"
+          empathyReply: "太好了！全部 7 題都完成，馬上為您整理專屬的用藥比較與診間摘要。"
         }
       ]
     }
@@ -420,6 +521,7 @@ const DEFAULT_DATA = {
 
 const state = {
   drugs: DEFAULT_DATA.drugs,
+  personas: DEFAULT_DATA.personas,
   steps: DEFAULT_DATA.steps,
   faqs: DEFAULT_DATA.faqs,
   currentStepIndex: 0,
@@ -455,10 +557,11 @@ const el = {
 
 async function loadExternalData() {
   try {
-    const [drugsRes, questionsRes, faqRes] = await Promise.all([
+    const [drugsRes, questionsRes, faqRes, personasRes] = await Promise.all([
       fetch("./data/drugs.json"),
       fetch("./data/questions.json"),
-      fetch("./data/faq.json")
+      fetch("./data/faq.json"),
+      fetch("./data/personas.json")
     ]);
     if (!drugsRes.ok || !questionsRes.ok || !faqRes.ok) return;
     const [drugsData, questionsData, faqData] = await Promise.all([
@@ -466,6 +569,12 @@ async function loadExternalData() {
       questionsRes.json(),
       faqRes.json()
     ]);
+    if (personasRes.ok) {
+      const personasData = await personasRes.json();
+      if (Array.isArray(personasData.personas) && personasData.personas.length) {
+        state.personas = personasData.personas;
+      }
+    }
     if (Array.isArray(drugsData.drugs) && drugsData.drugs.length) {
       state.drugs = drugsData.drugs;
     }
@@ -681,6 +790,8 @@ function scoreDrugs() {
   const route = state.answers.route;
   const cost = state.answers.cost;
   const worry = state.answers.side_effect_worry;
+  const personaId = state.answers.persona;
+  const activePersona = state.personas.find((p) => p.id === personaId);
   const glpIds = new Set(["mounjaro", "wegovy", "rybelsus", "ozempic", "saxenda"]);
 
   return state.drugs
@@ -688,6 +799,12 @@ function scoreDrugs() {
       let score = 50;
       const reasons = [];
       const cautions = [...(drug.cautions || [])];
+
+      // 職業／生活作息加分（權重溫和，尊重 0 元荷包防護牆與禁忌症）
+      if (activePersona && activePersona.recommendedDrugId === drug.id) {
+        score += 18;
+        reasons.push(`生活作息符合「${activePersona.label}」：${activePersona.reason}`);
+      }
 
       // 目標加分
       if (goal === "strong_weight_loss") {
@@ -930,6 +1047,7 @@ function getOptionLabel(stepId, value) {
 function buildSummaryData() {
   const condLabels = (state.answers.conditions || []).map((v) => getOptionLabel("conditions", v));
   const commitmentLabel = getOptionLabel("commitment", state.answers.commitment);
+  const activePersona = state.personas.find((p) => p.id === state.answers.persona);
   const goalLabel = getOptionLabel("goal", state.answers.goal);
   const routeLabel = getOptionLabel("route", state.answers.route);
   const costLabel = getOptionLabel("cost", state.answers.cost);
@@ -948,7 +1066,7 @@ function buildSummaryData() {
     `在我目前能輕鬆負擔的預算「${costLabel}」內，這個選項每月實際總支出大約是多少？`,
     "我原本正在吃的糖尿病藥物（如胰島素或 SU 類）需要配合調整嗎？未來如果要做無痛胃鏡或慢慢停藥該怎麼規劃？"
   ];
-  return { condLabels, commitmentLabel, goalLabel, routeLabel, costLabel, worryLabel, pickedDrugs, suggestedDrugs, questions };
+  return { condLabels, commitmentLabel, activePersona, goalLabel, routeLabel, costLabel, worryLabel, pickedDrugs, suggestedDrugs, questions };
 }
 
 function renderSummary() {
@@ -956,6 +1074,17 @@ function renderSummary() {
   el.summaryDate.textContent = `${now.getFullYear()}/${String(now.getMonth() + 1).padStart(2, "0")}/${String(now.getDate()).padStart(2, "0")}`;
 
   const data = buildSummaryData();
+  const personaHtml = data.activePersona
+    ? `
+    <div class="summary-block">
+      <h3>我的職業／作息情境與衛教提醒</h3>
+      <div class="summary-tags" style="margin-bottom:6px;">
+        <span class="summary-tag">${escapeHtml(data.activePersona.label)}</span>
+      </div>
+      <div class="reason-box"><strong>專屬作息小撇步：</strong>${escapeHtml(data.activePersona.tip)}</div>
+    </div>`
+    : "";
+
   el.summaryBody.innerHTML = `
     <div class="summary-block">
       <h3>我的舒適預算與時間承諾</h3>
@@ -964,6 +1093,7 @@ function renderSummary() {
         <span class="summary-tag highlight">時間規劃：${escapeHtml(data.commitmentLabel)}</span>
       </div>
     </div>
+    ${personaHtml}
     <div class="summary-block">
       <h3>我目前的健康狀況勾選</h3>
       <div class="summary-tags">
@@ -993,10 +1123,16 @@ function renderSummary() {
 
 function getSummaryPlainText() {
   const data = buildSummaryData();
-  return [
+  const lines = [
     "【控糖減重用藥診前偏好摘要】",
     `• 舒適預算：${data.costLabel}`,
-    `• 時間承諾：${data.commitmentLabel}`,
+    `• 時間承諾：${data.commitmentLabel}`
+  ];
+  if (data.activePersona) {
+    lines.push(`• 職業／作息：${data.activePersona.label}`);
+    lines.push(`• 專屬提醒：${data.activePersona.tip}`);
+  }
+  lines.push(
     `• 健康狀況：${data.condLabels.join("、")}`,
     `• 優先目標：${data.goalLabel}`,
     `• 用藥方式：${data.routeLabel}`,
@@ -1005,7 +1141,8 @@ function getSummaryPlainText() {
     "",
     "我想請問醫師：",
     ...data.questions.map((q, i) => `${i + 1}. ${q}`)
-  ].join("\n");
+  );
+  return lines.join("\n");
 }
 
 function switchTab(tabId) {
