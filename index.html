@@ -45,6 +45,23 @@
           <li>✓ 常見問題白話解答（打針痛不痛、噁心怎麼辦…）</li>
           <li>✓ 一頁精簡摘要，直接給醫師看或截圖帶進診間</li>
         </ul>
+
+        <!-- 診前語音摘要播放器 -->
+        <div class="audio-intro-card">
+          <div class="audio-intro-header">
+            <span class="audio-icon" aria-hidden="true">🎧</span>
+            <div>
+              <div class="audio-intro-title">填寫前先聽一段（4 分 58 秒）</div>
+              <div class="audio-intro-subtitle">關掉飢餓噪音，防海嘯式反彈</div>
+            </div>
+          </div>
+          <audio controls preload="metadata" playsinline class="audio-player">
+            <source src="audio/intro-audio.m4a" type="audio/mp4" />
+            您的瀏覽器不支援語音播放，請直接點下方按鈕開始互動對話。
+          </audio>
+          <p class="audio-intro-tip">💡 可先戴耳機邊等邊聽，也可以直接跳過開始點選問答。</p>
+        </div>
+
         <button id="startBtn" class="btn-primary btn-lg" type="button">
           開始無壓力探索（約 2 分鐘）
         </button>

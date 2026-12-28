@@ -40,6 +40,7 @@
 - `data/questions.json` — 7 步互動問答與同理回應
 - `data/personas.json` — 10 種職業／生活作息人設與專屬衛教提醒
 - `data/faq.json` — 11 個高頻常見問題（6 大分類）
+- `audio/intro-audio.m4a` — 診前語音摘要（《關掉飢餓噪音防海嘯式反彈》，4:58）
 - `clinic-qr.png` — 600×600 高解析 QR code 圖片
 - `qr-poster.html` — 可直接列印的候診區 QR code 海報頁
 - `NOTEBOOKLM_IMPORT_GUIDE.md` — 從 NotebookLM 匯入資料的提示詞指南
