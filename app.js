@@ -332,33 +332,31 @@ const DEFAULT_DATA = {
     },
     {
       id: "side_effect_worry",
-      type: "single",
+      type: "multi",
       title: "最後一步：最在意的副作用",
-      prompt: "您最擔心或最不想遇到的副作用是哪一種？我們會把注意事項一起整理出來給醫師參考。",
+      prompt: "您最擔心或最不想遇到的副作用有哪些？（可複選，沒有可直接按「完成並看結果」）",
+      empathyReply: "收到您的考量！全部 7 題都完成，馬上為您整理專屬的用藥比較與診間摘要。",
       options: [
         {
           value: "gi",
           label: "噁心、脹氣、腹瀉等腸胃不適",
-          desc: "擔心影響食慾與日常生活",
-          empathyReply: "很實用的考量！我馬上幫您把藥物排序與防噁心小技巧整理好，帶進診間就很清楚。"
+          desc: "擔心影響食慾與日常生活"
         },
         {
           value: "uti",
           label: "泌尿道／生殖器感染或頻尿",
-          desc: "曾發生過感染或平時較怕跑廁所",
-          empathyReply: "了解您的擔心！待會的摘要也會特別提醒醫師一起評估感染預防方法。"
+          desc: "曾發生過感染或平時較怕跑廁所"
         },
         {
           value: "hypo",
           label: "低血糖（冒冷汗、心悸、手抖）",
-          desc: "特別擔心安全風險",
-          empathyReply: "安全絕對第一！我們會特別優先標註低血糖風險低的選項。"
+          desc: "特別擔心安全風險"
         },
         {
           value: "none",
           label: "目前沒有特別擔心",
           desc: "想先了解各類藥物的整體利弊",
-          empathyReply: "太好了！全部 7 題都完成，馬上為您整理專屬的用藥比較與診間摘要。"
+          exclusive: true
         }
       ]
     }
@@ -644,7 +642,7 @@ function renderCurrentStep() {
     const nextBtn = document.createElement("button");
     nextBtn.type = "button";
     nextBtn.className = "btn-primary";
-    nextBtn.textContent = "下一步";
+    nextBtn.textContent = state.currentStepIndex === state.steps.length - 1 ? "完成並看結果" : "下一步";
     nextBtn.addEventListener("click", () => {
       const values = selected.size ? Array.from(selected) : ["none"];
       state.answers[step.id] = values;
@@ -728,7 +726,8 @@ function scoreDrugs() {
   const goal = state.answers.goal;
   const route = state.answers.route;
   const cost = state.answers.cost;
-  const worry = state.answers.side_effect_worry;
+  const rawWorry = state.answers.side_effect_worry;
+  const worries = new Set(Array.isArray(rawWorry) ? rawWorry : (rawWorry ? [rawWorry] : []));
   const personaId = state.answers.persona;
   const activePersona = state.personas.find((p) => p.id === personaId);
   const glpIds = new Set(["mounjaro", "wegovy", "rybelsus"]);
@@ -840,17 +839,13 @@ function scoreDrugs() {
         score -= 40;
         cautions.unshift("您勾選曾有胰臟炎病史，務必先告知醫師評估是否禁用或改用其他藥");
       }
-      if ((conds.has("gi_sensitive") || worry === "gi") && glpIds.has(drug.id)) {
+      if ((conds.has("gi_sensitive") || worries.has("gi")) && glpIds.has(drug.id)) {
         score -= 10;
         cautions.unshift("您較在意腸胃不適，可討論從低劑量慢調並配合少量多餐");
       }
-      if (worry === "uti" && drug.id === "sglt2i") {
+      if (worries.has("uti") && drug.id === "sglt2i") {
         score -= 10;
         cautions.unshift("您較在意泌尿生殖道感染，使用時需特別留意多喝水與清潔");
-      }
-      if (worry === "hypo" && drug.id === "insulin-frc") {
-        score -= 12;
-        cautions.unshift("胰島素具低血糖風險，須定時進食並密切監測血糖");
       }
 
       return { drug, score, reasons, cautions };
@@ -1193,7 +1188,9 @@ function buildSummaryData() {
   const goalLabel = getOptionLabel("goal", state.answers.goal);
   const routeLabel = getOptionLabel("route", state.answers.route);
   const costLabel = getOptionLabel("cost", state.answers.cost);
-  const worryLabel = getOptionLabel("side_effect_worry", state.answers.side_effect_worry);
+  const rawWorry = state.answers.side_effect_worry;
+  const worryArr = Array.isArray(rawWorry) ? rawWorry : (rawWorry ? [rawWorry] : []);
+  const worryLabel = worryArr.map((v) => getOptionLabel("side_effect_worry", v)).join("、");
 
   const ranked = scoreDrugs();
   const pickedDrugs = ranked
