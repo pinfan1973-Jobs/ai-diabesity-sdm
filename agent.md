@@ -44,6 +44,7 @@
 - `clinic-qr.png` — 600×600 高解析 QR code 圖片
 - `qr-poster.html` — 可直接列印的候診區 QR code 海報頁
 - `NOTEBOOKLM_IMPORT_GUIDE.md` — 從 NotebookLM 匯入資料的提示詞指南
+- `REFERENCES.md` — 核心臨床試驗參考文獻、DOI 與 T2D vs. 非糖尿病減重幅度對照表
 - `google-apps-script/Code.gs` — Google Sheet 匿名統計接收程式（對應試算表：`雲嘉減重病人的偏好的試算表`，工作表：`SDM_Records`）
 - `GOOGLE_SHEET_SETUP.md` — Google Sheet 3 分鐘設定教學
 - `agent.md` — 本專案說明與維護指引
