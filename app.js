@@ -728,6 +728,7 @@ function scoreDrugs() {
   const cost = state.answers.cost;
   const rawWorry = state.answers.side_effect_worry;
   const worries = new Set(Array.isArray(rawWorry) ? rawWorry : (rawWorry ? [rawWorry] : []));
+  const activeWorryCount = [...worries].filter((w) => w !== "none").length;
   const personaId = state.answers.persona;
   const activePersona = state.personas.find((p) => p.id === personaId);
   const glpIds = new Set(["mounjaro", "wegovy", "rybelsus"]);
@@ -846,6 +847,10 @@ function scoreDrugs() {
       if (worries.has("uti") && drug.id === "sglt2i") {
         score -= 10;
         cautions.unshift("您較在意泌尿生殖道感染，使用時需特別留意多喝水與清潔");
+      }
+      if (activeWorryCount >= 3 && drug.id === "mounjaro") {
+        score += 45;
+        reasons.unshift("您同時在意 3 項以上副作用，優先考量整體副作用較少的猛健樂（Mounjaro）與醫師討論");
       }
 
       return { drug, score, reasons, cautions };
