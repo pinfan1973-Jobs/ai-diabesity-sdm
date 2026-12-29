@@ -335,30 +335,19 @@ const DEFAULT_DATA = {
       id: "side_effect_worry",
       type: "multi",
       title: "最後一步：最在意的副作用",
-      prompt: "您最擔心或最不想遇到的副作用有哪些？（可複選，沒有可直接按「完成並看結果」）",
+      prompt: "請勾選您平常比較擔心、不想遇到的單一副作用（可複選，沒有可直接按「完成並看結果」）。",
       empathyReply: "收到您的考量！全部 7 題都完成，馬上為您整理專屬的用藥比較與診間摘要。",
       options: [
-        {
-          value: "gi",
-          label: "噁心、脹氣、腹瀉等腸胃不適",
-          desc: "擔心影響食慾與日常生活"
-        },
-        {
-          value: "uti",
-          label: "泌尿道／生殖器感染或頻尿",
-          desc: "曾發生過感染或平時較怕跑廁所"
-        },
-        {
-          value: "hypo",
-          label: "低血糖（冒冷汗、心悸、手抖）",
-          desc: "特別擔心安全風險"
-        },
-        {
-          value: "none",
-          label: "目前沒有特別擔心",
-          desc: "想先了解各類藥物的整體利弊",
-          exclusive: true
-        }
+        { value: "nausea", label: "噁心／反胃" },
+        { value: "uti", label: "泌尿道感染" },
+        { value: "hypo_sweat", label: "冒冷汗／低血糖" },
+        { value: "bloating", label: "脹氣／打嗝" },
+        { value: "freq_urine", label: "頻尿" },
+        { value: "diarrhea", label: "腹瀉／拉肚子" },
+        { value: "palpitation", label: "心悸／手抖" },
+        { value: "constipation", label: "便秘" },
+        { value: "genital_inf", label: "生殖器感染／搔癢" },
+        { value: "none", label: "目前沒有特別擔心", exclusive: true }
       ]
     }
   ],
@@ -841,13 +830,15 @@ function scoreDrugs() {
         score -= 40;
         cautions.unshift("您勾選曾有胰臟炎病史，務必先告知醫師評估是否禁用或改用其他藥");
       }
-      if ((conds.has("gi_sensitive") || worries.has("gi")) && glpIds.has(drug.id)) {
+      const hasGiWorry = ["nausea", "bloating", "diarrhea", "constipation", "gi"].some((k) => worries.has(k));
+      const hasUtiWorry = ["uti", "freq_urine", "genital_inf"].some((k) => worries.has(k));
+      if ((conds.has("gi_sensitive") || hasGiWorry) && glpIds.has(drug.id)) {
         score -= 10;
         cautions.unshift("您較在意腸胃不適，可討論從低劑量慢調並配合少量多餐");
       }
-      if (worries.has("uti") && drug.id === "sglt2i") {
+      if (hasUtiWorry && drug.id === "sglt2i") {
         score -= 10;
-        cautions.unshift("您較在意泌尿生殖道感染，使用時需特別留意多喝水與清潔");
+        cautions.unshift("您較在意泌尿生殖道感染或頻尿，使用時需特別留意多喝水與清潔");
       }
       if (activeWorryCount >= 3 && drug.id === "mounjaro") {
         score += 45;
