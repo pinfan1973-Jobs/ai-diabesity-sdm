@@ -1,0 +1,86 @@
+{
+  "_meta": {
+    "status": "notebooklm_synced",
+    "version": "non_diabetic_obesity",
+    "sourceNotebook": "AI Diabesity SDM + SURMOUNT-1 / STEP 1 / OASIS 1",
+    "note": "無糖尿病、單純減重（體重管理）版 3 大核心選項：猛健樂、週纖達、瑞倍適。",
+    "lastUpdated": "2026-12-29"
+  },
+  "drugs": [
+    {
+      "id": "mounjaro",
+      "name": "猛健樂（Mounjaro）｜Tirzepatide",
+      "shortName": "猛健樂（雙重腸泌素週針）",
+      "category": "針劑",
+      "route": "weekly_injection",
+      "routeLabel": "每週固定 1 次皮下注射（筆針，需冷藏）",
+      "glycemicEffect": "雙重 GIP＋GLP-1 作用，強力抑制食慾",
+      "glycemicScore": 5,
+      "weightLossEffect": "非糖尿病平均 15.0%～22.5%（SURMOUNT-1，5–15 mg，72 週）",
+      "weightLossScore": 5,
+      "cardioRenal": "強力消除深層內臟脂肪、縮腰圍、改善血壓與三酸甘油酯、睡眠呼吸中止症",
+      "costLevel": "self_pay",
+      "costLabel": "自費考量（校正純藥費約 NT$ 4,000～8,000／月；半劑量含看診約 4,000～9,000／月）",
+      "hypoRisk": "低（單獨使用時）",
+      "commonSideEffects": ["初期食慾大幅抑制、噁心", "嘔吐、腹脹、胃酸逆流", "腹瀉或便秘"],
+      "cautions": [
+        "MTC 個人／家族史、MEN 2、懷孕／哺乳禁用",
+        "胰臟炎病史或重度胃輕癱須審慎評估",
+        "手術／無痛胃鏡麻醉前須依指引提前停藥防吸入性肺炎",
+        "突發無痛性視力惡化（罕見 NAION 警訊）須立即就醫"
+      ],
+      "suitableFor": ["追求最高幅度減重與消除內臟脂肪", "腰圍大、高三酸甘油酯或睡眠呼吸中止症", "可接受每週 1 次注射"],
+      "summary": "結合 GIP＋GLP-1 雙機轉的每週針劑，在非糖尿病肥胖族群減重幅度最高（15%～22.5%）；建議搭配足量蛋白質與肌力訓練防肌少症。"
+    },
+    {
+      "id": "wegovy",
+      "name": "週纖達（Wegovy）｜Semaglutide 2.4 mg",
+      "shortName": "週纖達（GLP-1 週針）",
+      "category": "針劑",
+      "route": "weekly_injection",
+      "routeLabel": "每週固定 1 次皮下注射（筆針，需冷藏）",
+      "glycemicEffect": "GLP-1 作用，平穩降低飢餓噪音",
+      "glycemicScore": 4,
+      "weightLossEffect": "非糖尿病平均 14.9%（STEP 1，2.4 mg，68 週）",
+      "weightLossScore": 4,
+      "cardioRenal": "SELECT 證實降低 20% 重大心血管事件（MACE）；改善脂肪肝炎（MASH）與慢性發炎",
+      "costLevel": "self_pay",
+      "costLabel": "自費體重管理適應症（校正純藥費約 NT$ 2,000～4,000／月；半劑量含看診約 3,000～5,000／月）",
+      "hypoRisk": "低（單獨使用時）",
+      "commonSideEffects": ["初期噁心、嘔吐", "胃酸逆流、打嗝", "腹瀉或便秘"],
+      "cautions": [
+        "MTC 個人／家族史、MEN 2、懷孕／備孕（停藥至少 2 個月）及哺乳禁用",
+        "胰臟炎病史或重度胃輕癱須審慎評估",
+        "手術／無痛胃鏡麻醉前須依指引提前停藥防吸入性肺炎",
+        "突發無痛性視力惡化（罕見 NAION 警訊）須立即就醫"
+      ],
+      "suitableFor": ["重視心血管保護、脂肪肝（MASH）或慢性發炎", "可接受每週 1 次注射", "輪班／作息不固定族群"],
+      "summary": "每週一針且擁有最完整心血管保護、全身抗發炎與改善脂肪肝炎大型實證的高劑量 GLP-1 針劑（非糖尿病平均減重約 14.9%）。"
+    },
+    {
+      "id": "rybelsus",
+      "name": "瑞倍適（Rybelsus）｜口服 Semaglutide",
+      "shortName": "瑞倍適（口服 GLP-1）",
+      "category": "口服",
+      "route": "oral",
+      "routeLabel": "每日早晨空腹口服 1 次（配 <120cc 白開水，乾等滿 30 分鐘）",
+      "glycemicEffect": "口服 GLP-1 作用，幫助減少食慾與零食慾望",
+      "glycemicScore": 3,
+      "weightLossEffect": "常規 14 mg 較溫和；高劑量 50 mg 於 OASIS 1 達 15.1%（最高 17.4%）",
+      "weightLossScore": 3,
+      "cardioRenal": "具備基礎心血管安全性",
+      "costLevel": "mixed",
+      "costLabel": "自費純藥費約 NT$ 2,500～5,500／月（中低劑量含看診約 3,500～6,000／月）",
+      "hypoRisk": "低（單獨使用時）",
+      "commonSideEffects": ["初期輕至中度噁心", "食慾過低、胃脹氣", "便秘或輕微腹瀉"],
+      "cautions": [
+        "吸收條件嚴格：未空腹、配水過多或未等滿 30 分鐘會大幅降低藥效",
+        "注意：OASIS 1 的 15.1% 來自高劑量 50 mg 試驗，台灣常規處方 14 mg 效果較溫和",
+        "MTC、MEN 2、懷孕／哺乳禁用；胰臟炎或重度胃輕癱須評估",
+        "留意罕見 NAION 突發視力惡化警訊"
+      ],
+      "suitableFor": ["極度抗拒打針、偏好口服", "早晨生活作息極規律（能空腹等 30 分鐘）", "溫和減重與食慾調整目標"],
+      "summary": "免打針的口服腸泌素入門選擇，適合能嚴格遵守晨間空腹等 30 分鐘規律作息的族群。"
+    }
+  ]
+}

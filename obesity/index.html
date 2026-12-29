@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>健康減重用藥小幫手｜診前醫病共享決策（SDM）</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 頂部標題列 -->
+    <header class="app-header">
+      <div class="header-inner">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">⚖️</div>
+          <div>
+            <h1 class="brand-title">健康減重用藥小幫手</h1>
+            <p class="brand-subtitle">無糖尿病體重管理版 · 診前 2 分鐘互動了解</p>
+          </div>
+        </div>
+        <button id="restartBtn" class="btn-ghost no-print" type="button" hidden>
+          重新開始
+        </button>
+      </div>
+      <div class="progress-track" aria-hidden="true">
+        <div id="progressBar" class="progress-fill" style="width: 0%"></div>
+      </div>
+    </header>
+
+    <!-- 醫療免責與隱私提醒條 -->
+    <div class="notice-banner no-print">
+      <strong>溫馨提醒：</strong>本工具專為<strong>非糖尿病體重管理</strong>族群設計，僅協助您在進診間前了解常見選項，<strong>不取代醫師診斷與處方</strong>。您的點選只留在這支手機裡，不會自動上傳。
+    </div>
+
+    <main class="app-main">
+      <!-- 歡迎畫面 -->
+      <section id="welcomeSection" class="card welcome-card">
+        <div class="welcome-badge">醫病共享決策（SDM）· 單純減重版</div>
+        <h2>這是一場半年到一年的生活重塑旅程，先找到最適合您節奏的減重方式</h2>
+        <p class="welcome-desc">
+          每個人適合的步調、生活型態與預算都不同，這裡沒有標準答案。只需要點選 <strong>7 個簡單問題</strong>，完全不用打字，也不會有任何壓力：
+        </p>
+        <ul class="welcome-list">
+          <li>✓ 依非糖尿病大型臨床研究（SURMOUNT-1／STEP 1）整理的藥物比較</li>
+          <li>✓ 常見問題白話解答（能瘦多少、打針痛不痛、停藥會不會復胖…）</li>
+          <li>✓ 一頁精簡摘要，直接給醫師看或截圖帶進診間</li>
+        </ul>
+
+        <!-- 診前語音摘要播放器（共用主專案音檔） -->
+        <div class="audio-intro-card">
+          <div class="audio-intro-header">
+            <span class="audio-icon" aria-hidden="true">🎧</span>
+            <div>
+              <div class="audio-intro-title">填寫前先聽一段（4 分 58 秒）</div>
+              <div class="audio-intro-subtitle">關掉飢餓噪音，防海嘯式反彈</div>
+            </div>
+          </div>
+          <audio controls preload="metadata" playsinline class="audio-player">
+            <source src="../audio/intro-audio.m4a" type="audio/mp4" />
+            您的瀏覽器不支援語音播放，請直接點下方按鈕開始互動對話。
+          </audio>
+          <p class="audio-intro-tip">💡 可先戴耳機邊等邊聽，也可以直接跳過開始點選問答。</p>
+        </div>
+
+        <button id="startBtn" class="btn-primary btn-lg" type="button">
+          開始無壓力探索（約 2 分鐘）
+        </button>
+        <p class="template-hint" id="dataStatusHint"></p>
+      </section>
+
+      <!-- 對話式互動區 -->
+      <section id="chatSection" class="chat-section" hidden>
+        <div id="chatLog" class="chat-log" aria-live="polite"></div>
+        <div id="chatInputArea" class="chat-input-area"></div>
+      </section>
+
+      <!-- 結果區（分頁） -->
+      <section id="resultSection" class="result-section" hidden>
+        <div class="result-tabs no-print" role="tablist" aria-label="結果檢視頁籤">
+          <button class="tab-btn active" role="tab" aria-selected="true" data-tab="drugsTab" type="button">
+            適合討論的藥物
+          </button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="aiChatTab" type="button">
+            問問 AI 小幫手
+          </button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="faqTab" type="button">
+            常見問題
+          </button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="summaryTab" type="button">
+            診間摘要
+          </button>
+        </div>
+
+        <!-- 分頁 1：藥物比較卡片 -->
+        <div id="drugsTab" class="tab-panel active" role="tabpanel">
+          <div class="section-intro">
+            <h2>以下 3 大選項依您的偏好排序</h2>
+            <p>數據已採用<strong>非糖尿病族群</strong>臨床試驗結果。請勾選 <strong>1～2 個</strong>您想優先了解的選項，自動加入「診間摘要」。</p>
+          </div>
+          <div id="drugList" class="drug-list"></div>
+          <div class="panel-cta no-print">
+            <button class="btn-primary btn-lg" type="button" id="goSummaryBtn">
+              查看帶進診間摘要 →
+            </button>
+          </div>
+        </div>
+
+        <!-- 分頁 2：問問 AI 小幫手（三色安全護欄） -->
+        <div id="aiChatTab" class="tab-panel" role="tabpanel" hidden>
+          <div class="section-intro">
+            <h2>還有其他疑問嗎？問問 AI 衛教小幫手</h2>
+            <p>我可以依您選的條件用白話說明；若涉及個別健康數值、開藥或調整劑量，會自動幫您<strong>記進「診間摘要」</strong>交給醫師安全評估。</p>
+          </div>
+
+          <div class="ai-legend">
+            <span class="legend-pill green">🟢 一般衛教直接回答</span>
+            <span class="legend-pill amber">🟡 專業評估自動記給醫師</span>
+            <span class="legend-pill red">🔴 警訊提醒立即就醫</span>
+          </div>
+
+          <div class="card ai-chat-card">
+            <div id="aiChatLog" class="chat-log ai-chat-log" aria-live="polite"></div>
+
+            <div class="ai-quick-prompts" aria-label="快捷提問">
+              <button type="button" class="quick-chip" data-q="沒有糖尿病能瘦多少？">能瘦多少？</button>
+              <button type="button" class="quick-chip" data-q="猛健樂跟週纖達差在哪？">猛健樂 vs 週纖達？</button>
+              <button type="button" class="quick-chip" data-q="打針會不會很痛？">打針痛不痛？</button>
+              <button type="button" class="quick-chip" data-q="噁心想吐怎麼辦？">噁心怎麼辦？</button>
+              <button type="button" class="quick-chip" data-q="停藥後會不會復胖？">停藥會復胖嗎？</button>
+              <button type="button" class="quick-chip" data-q="我的身體狀況適合哪一種劑量？">我適合哪種劑量？</button>
+            </div>
+
+            <form id="aiChatForm" class="ai-input-row">
+              <input
+                id="aiChatInput"
+                type="text"
+                class="ai-text-input"
+                placeholder="輸入您想了解的問題（例如：我要做胃鏡怎麼辦？）"
+                autocomplete="off"
+                maxlength="200"
+              />
+              <button type="submit" class="btn-primary ai-send-btn">送出</button>
+            </form>
+            <p class="ai-note">※ 本助理僅依據診前衛教知識庫回覆，不診斷、不開處方；您的提問只留在這支手機裡。</p>
+          </div>
+        </div>
+
+        <!-- 分頁 3：常見問題 Q&A -->
+        <div id="faqTab" class="tab-panel" role="tabpanel" hidden>
+          <div class="section-intro">
+            <h2>常見問題白話解答</h2>
+            <p>點選您想了解的問題，衛教小幫手會立即為您說明。</p>
+          </div>
+          <div id="faqCategories" class="faq-categories"></div>
+          <div id="faqList" class="faq-list"></div>
+        </div>
+
+        <!-- 分頁 4：帶進診間的 SDM 摘要 -->
+        <div id="summaryTab" class="tab-panel" role="tabpanel" hidden>
+          <div class="summary-log-box summary-log-top no-print">
+            <div class="summary-log-title">📊 幫醫師團隊記錄匿名偏好（選填）</div>
+            <p class="summary-log-note">僅記錄匿名偏好與提問，<strong>絕不包含姓名、病歷號或聯絡方式</strong>。</p>
+            <button id="saveRecordBtn" class="btn-record" type="button">
+              ✓ 匿名記錄本次結果（供醫師團隊統計回顧）
+            </button>
+          </div>
+          <p id="copyToast" class="copy-toast" aria-live="polite"></p>
+
+          <div class="card summary-card" id="summaryContent">
+            <div class="summary-header">
+              <h2>給醫師參考：我的減重診前偏好摘要</h2>
+              <span class="summary-date" id="summaryDate"></span>
+            </div>
+            <div id="summaryBody" class="summary-body"></div>
+            <div class="summary-questions">
+              <h3>建議我可以問醫師的問題</h3>
+              <ul id="suggestedQuestions"></ul>
+            </div>
+            <p class="summary-disclaimer">
+              ※ 以上為個人診前自我整理之偏好與疑問，實際處方與劑量調整仍需由醫師綜合 BMI、共病與病史決定。
+            </p>
+          </div>
+
+          <div class="summary-actions no-print">
+            <button id="copySummaryBtn" class="btn-primary" type="button">
+              複製摘要文字
+            </button>
+            <button id="printSummaryBtn" class="btn-secondary" type="button">
+              列印 / 另存 PDF
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer no-print">
+      <p>非糖尿病體重管理 · 醫病共享決策（SDM）輔助工具</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -4,8 +4,10 @@
 
 ## 線上網址與 QR Code
 
-- **互動式 SDM 網頁（GitHub Pages）**：https://pinfan1973-jobs.github.io/ai-diabesity-sdm/
-- **可列印 QR Code 候診區海報**：https://pinfan1973-jobs.github.io/ai-diabesity-sdm/qr-poster.html
+- **病人掃描網址（糖尿病合併肥胖版）**：https://pinfan1973-jobs.github.io/ai-diabesity-sdm/
+- **可列印 QR Code 海報（糖尿病版）**：https://pinfan1973-jobs.github.io/ai-diabesity-sdm/qr-poster.html
+- **病人掃描網址（無糖尿病單純減重版）**：https://pinfan1973-jobs.github.io/ai-diabesity-sdm/obesity/
+- **可列印 QR Code 海報（無糖尿病版）**：https://pinfan1973-jobs.github.io/ai-diabesity-sdm/obesity/qr-poster.html
 - **Repository**：https://github.com/pinfan1973-Jobs/ai-diabesity-sdm
 - **高解析 QR Code 圖檔**：`clinic-qr.png`（更新網頁並 `git push` 後自動同步，**QR code 不用重印**）
 
